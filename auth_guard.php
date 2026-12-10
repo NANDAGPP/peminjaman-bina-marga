@@ -1,12 +1,6 @@
 <?php
 /**
- * ============================================================
- * Auth Guard — Session Protection, CSRF Token & Security Layer
- * ============================================================
- * Melindungi sesi aplikasi, mencegah Session Fixation, Session Hijacking,
- * CSRF Attack, Brute Force Rate Limiting, dan Cross-Site Scripting (XSS).
- *
- * Mendukung PostgreSQL & MySQL dengan penanganan fail-safe di Vercel / serverless.
+ * Auth Guard: proteksi sesi, CSRF token, rate limiting, dan sanitasi.
  */
 
 // Konfigurasi ketat PHP Session Engine sebelum session_start
@@ -30,8 +24,8 @@ if (session_status() === PHP_SESSION_NONE) {
         'samesite' => $sameSite,
     ]);
 
-    // Di Vercel tiap request bisa ditangani instance berbeda, jadi sesi disimpan di database.
-    $sessionDriver = getenv('SESSION_DRIVER') ?: (getenv('VERCEL') ? 'database' : 'files');
+    // Driver sesi: default 'files' (lokal/server), atau 'database' jika disetel.
+    $sessionDriver = getenv('SESSION_DRIVER') ?: 'files';
 
     if ($sessionDriver === 'database') {
         require_once __DIR__ . '/koneksi.php';
@@ -41,7 +35,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
     session_start();
 
-    // 1. Inactivity (Idle) Timeout Enforcement: 2 Jam (7200 Detik)
+    // Timeout idle sesi (2 jam)
     $idleLimit = 7200;
     if (isset($_SESSION['_last_activity_time']) && (time() - $_SESSION['_last_activity_time'] > $idleLimit)) {
         $_SESSION = [];
@@ -54,7 +48,7 @@ if (session_status() === PHP_SESSION_NONE) {
     }
     $_SESSION['_last_activity_time'] = time();
 
-    // 2. Periodic Session ID Regeneration: Rotasi ID setiap 30 menit untuk sesi aktif panjang
+    // Rotasi session ID berkala setiap 30 menit
     if (!isset($_SESSION['_session_created_time'])) {
         $_SESSION['_session_created_time'] = time();
     } elseif (time() - $_SESSION['_session_created_time'] > 1800) {
@@ -134,9 +128,7 @@ function require_login()
     }
 }
 
-// ============================================================
 // CSRF Token Functions
-// ============================================================
 
 /**
  * Generate CSRF token dan simpan di session
@@ -193,9 +185,7 @@ function verify_csrf($is_ajax = false)
     }
 }
 
-// ============================================================
-// Sanitization & Output Helpers
-// ============================================================
+// Sanitasi dan output helper
 
 /**
  * Escape HTML output (mencegah XSS)
@@ -220,9 +210,7 @@ function json_response($status, $message = '', $data = [], $code = 200)
     exit;
 }
 
-// ============================================================
-// Flash Messages System
-// ============================================================
+// Flash message
 
 /**
  * Simpan flash message ke session
@@ -301,20 +289,17 @@ function rehash_password_if_needed($pdo, $account, $id, $plainPassword, $storedH
     }
 }
 
-// ============================================================
-// Login Rate Limiting (Cross-Database: PostgreSQL & MySQL)
-// ============================================================
+// Rate limiting login
 
 define('LOGIN_ATTEMPT_WINDOW_MINUTES', 15);
 define('LOGIN_MAX_ATTEMPTS', 8);
 
 /**
- * IP pemanggil. X-Forwarded-For hanya dipakai di belakang proxy tepercaya
- * (TRUSTED_PROXY=1, atau Vercel yang selalu menimpa header tersebut).
+ * IP pemanggil. X-Forwarded-For hanya dipakai di belakang proxy tepercaya (TRUSTED_PROXY=1).
  */
 function client_ip()
 {
-    $trustProxy = getenv('TRUSTED_PROXY') === '1' || getenv('VERCEL') === '1';
+    $trustProxy = getenv('TRUSTED_PROXY') === '1';
 
     if ($trustProxy && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
         $forwarded = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);

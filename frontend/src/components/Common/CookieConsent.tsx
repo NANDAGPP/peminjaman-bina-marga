@@ -45,7 +45,6 @@ export const CookieConsent: React.FC = () => {
     >
       <div className="w-full max-w-[520px] pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-gray-200/90 shadow-[0_16px_50px_rgba(0,0,0,0.18)] p-4 sm:p-5 text-gray-800 animate-in fade-in slide-in-from-bottom-5 duration-300">
         <div className="flex items-start gap-3.5">
-          {/* Cookie Icon with Soft Glow */}
           <div className="w-10 h-10 rounded-xl bg-[#fed000]/20 border border-[#fed000]/40 flex items-center justify-center shrink-0 text-xl shadow-xs">
             🍪
           </div>
@@ -71,7 +70,6 @@ export const CookieConsent: React.FC = () => {
               alur peminjaman aset.
             </p>
 
-            {/* Expandable Details Toggle */}
             <button
               type="button"
               onClick={() => setDetailsOpen((prev) => !prev)}
@@ -105,7 +103,6 @@ export const CookieConsent: React.FC = () => {
               </div>
             )}
 
-            {/* Action Buttons */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 mt-3.5 pt-2 border-t border-gray-100">
               <button
                 type="button"

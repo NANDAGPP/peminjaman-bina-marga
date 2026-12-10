@@ -261,7 +261,6 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
       onLogout={onLogout}
     >
       <div className="w-full">
-        {/* Table Container Card */}
         <div className="w-full bg-white rounded-[28px] sm:rounded-[32px] border border-gray-200/90 shadow-[0_6px_25px_rgba(0,0,0,0.04)] overflow-hidden pb-24 min-h-[540px]">
           {loading ? (
             <div className="py-24 text-center text-gray-400 text-sm">
@@ -272,7 +271,6 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-gray-300">
-                    {/* Column 1: Yellow "+ Tambah" Button */}
                     <th className="py-4 sm:py-5 px-6 sm:px-8 w-[210px]">
                       <button
                         type="button"
@@ -313,7 +311,6 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
                         key={item.id}
                         className="border-b border-gray-300 hover:bg-[#f8fafd]/80 transition-colors"
                       >
-                        {/* Number + Thumbnail */}
                         <td className="py-4 sm:py-5 px-6 sm:px-8">
                           <div className="flex items-center gap-3 sm:gap-4">
                             <span className="font-black text-gray-900 text-sm sm:text-base shrink-0 w-8">
@@ -338,27 +335,22 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
                         </div>
                       </td>
 
-                      {/* Nama */}
                       <td className="py-4 sm:py-5 px-4 font-bold text-gray-800 text-sm sm:text-[15px] uppercase tracking-wide">
                         {item.name}
                       </td>
 
-                      {/* Plat / Kode */}
                       <td className="py-4 sm:py-5 px-4 font-medium text-gray-700 text-sm sm:text-[14px] uppercase tracking-wider">
                         {item.code}
                       </td>
 
-                      {/* Tipe / Lantai */}
                       <td className="py-4 sm:py-5 px-4 font-medium text-gray-700 text-xs sm:text-[13px] uppercase tracking-tight max-w-[220px] leading-snug">
                         {item.tipe || item.lantai || (kategori === "ruang" ? "Ruang Dinas" : "Kendaraan Dinas")}
                       </td>
 
-                      {/* Tahun / Kapasitas */}
                       <td className="py-4 sm:py-5 px-4 font-medium text-gray-700 text-sm sm:text-[14px]">
                         {kategori === "ruang" ? item.capacity : (item.tahun || "2024")}
                       </td>
 
-                      {/* Status Dropdown */}
                       <td className="py-4 sm:py-5 px-4">
                         {(() => {
                           const isBottomRow =
@@ -408,10 +400,8 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
                                 </svg>
                               </button>
 
-                              {/* Dropdown Menu with Backdrop */}
                               {statusDropdownOpen === item.id && (
                                 <>
-                                  {/* Click outside backdrop */}
                                   <div
                                     className="fixed inset-0 z-30 cursor-default"
                                     onClick={() => setStatusDropdownOpen(null)}
@@ -477,7 +467,6 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
                         })()}
                       </td>
 
-                      {/* Aksi Edit & Hapus */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8">
                         <div className="flex items-center justify-end gap-3.5 sm:gap-4">
                           <button
@@ -536,7 +525,6 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
         </div>
       </div>
 
-      {/* Modal Form Tambah / Update */}
       <AssetFormModal
         isOpen={formOpen}
         isEdit={isEdit}
@@ -565,7 +553,6 @@ export const KelolaAsetTable: React.FC<KelolaAsetTableProps> = ({
         onSave={handleSaveData}
       />
 
-      {/* Modal Konfirmasi Hapus */}
       <ActionConfirmModal
         isOpen={deleteOpen}
         type="hapus"

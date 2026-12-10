@@ -45,9 +45,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-[#f4f6fa] flex flex-col p-3 sm:p-5 lg:p-6 pr-0 sm:pr-0 lg:pr-0 gap-4 lg:gap-6 font-sans selection:bg-[#fed000] selection:text-[#071d63] overflow-x-hidden">
-      {/* Main Container: Sidebar + Content */}
       <div className="flex-1 flex gap-4 lg:gap-6 items-stretch w-full">
-        {/* Sidebar Desktop */}
         <div className="hidden lg:flex flex-col shrink-0 self-stretch">
           <AdminSidebar
             activePage={activePage}
@@ -56,15 +54,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           />
         </div>
 
-        {/* Sidebar Mobile */}
         {mobileDrawerOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex">
-            {/* Backdrop */}
             <div
               className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
               onClick={() => setMobileDrawerOpen(false)}
             />
-            {/* Drawer Content */}
             <div className="relative z-10 p-4 max-w-[320px] w-full flex flex-col max-h-screen overflow-y-auto">
               <div className="flex justify-end mb-2">
                 <button
@@ -87,12 +82,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           </div>
         )}
 
-        {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0 w-full">
-          {/* Top Page Indicator Navbar */}
           <div className="w-full flex justify-end mb-3 sm:mb-4 overflow-hidden">
             <div className="w-full sm:w-[calc(100%-60px)] lg:w-[calc(100%-80px)] bg-[#071d63] text-white font-black text-sm sm:text-base tracking-wider px-4 sm:pl-10 py-2.5 sm:py-3.5 rounded-l-2xl shadow-md uppercase select-none flex items-center justify-between sm:justify-start gap-3">
-              {/* Mobile Hamburger Button */}
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
@@ -108,12 +100,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             </div>
           </div>
 
-          {/* Children Content Area with proper right padding */}
           <div className="w-full pr-3 sm:pr-6 lg:pr-8">{children}</div>
         </div>
       </div>
 
-      {/* Logout Confirmation Modal */}
       <LogoutModal
         isOpen={logoutModalOpen}
         onConfirm={handleConfirmLogout}

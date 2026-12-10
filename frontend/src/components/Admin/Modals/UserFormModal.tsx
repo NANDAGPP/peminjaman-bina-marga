@@ -62,7 +62,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[560px] max-h-[94vh] overflow-y-auto bg-white rounded-[28px] shadow-2xl p-6 sm:p-10 border border-gray-100">
-        {/* Header with decorative line */}
         <div className="flex items-center justify-center gap-3 w-full mb-1.5">
           <div className="flex-1 flex items-center">
             <div className="w-1.5 h-1.5 rounded-full bg-gray-400"></div>
@@ -84,7 +83,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Row 1: Nama */}
           <div className="flex items-center gap-4">
             <label className="w-24 sm:w-28 text-sm sm:text-base font-bold text-black shrink-0">
               Nama
@@ -99,7 +97,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             />
           </div>
 
-          {/* Row 2: No. Telepon */}
           <div className="flex items-center gap-4">
             <label className="w-24 sm:w-28 text-sm sm:text-base font-bold text-black shrink-0">
               No. Telepon
@@ -114,7 +111,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             />
           </div>
 
-          {/* Row 3: NIP */}
           <div className="flex items-center gap-4">
             <label className="w-24 sm:w-28 text-sm sm:text-base font-bold text-black shrink-0">
               NIP
@@ -128,7 +124,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             />
           </div>
 
-          {/* Row 4: Password */}
           <div className="flex items-center gap-4">
             <label className="w-24 sm:w-28 text-sm sm:text-base font-bold text-black shrink-0">
               Password
@@ -145,7 +140,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             />
           </div>
 
-          {/* Row 5: Pilihan Avatar */}
           <div className="pt-2 flex items-center gap-4">
             <label className="w-24 sm:w-28 text-sm sm:text-base font-bold text-black shrink-0">
               Pilih Foto
@@ -173,7 +167,6 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             </div>
           </div>
 
-          {/* Action Buttons: Red Batal + Navy Tambah/Simpan */}
           <div className="flex items-center justify-center gap-5 pt-8">
             <button
               type="button"

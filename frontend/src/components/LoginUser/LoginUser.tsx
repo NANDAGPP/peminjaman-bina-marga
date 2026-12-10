@@ -54,12 +54,9 @@ export const LoginUser: React.FC<LoginUserProps> = ({
   return (
     <div className="min-h-screen w-full bg-[#f4f6fa] flex flex-col font-sans selection:bg-[#fed000] selection:text-[#071d63] relative overflow-hidden select-none">
       
-      {/* Top Header CTA Navbar */}
       <TopNavbarCTA className="pt-5 sm:pt-6 z-20" />
 
-      {/* Main Centered Login Card */}
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6 relative z-10 my-auto">
-        {/* Subtle Watermark Background */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5">
           <img
             src="/images/logo.png"
@@ -68,9 +65,7 @@ export const LoginUser: React.FC<LoginUserProps> = ({
           />
         </div>
 
-        {/* Form Card */}
         <div className="w-full max-w-md bg-white rounded-3xl shadow-xl p-8 sm:p-10 border border-gray-100 flex flex-col items-center relative z-20">
-          {/* Emblem */}
           <div className="h-16 px-4 py-2 rounded-2xl bg-white shadow-md flex items-center justify-center mb-4 border border-gray-100">
             <img
               src="/images/sipina_logo_cropped.png"
@@ -130,7 +125,6 @@ export const LoginUser: React.FC<LoginUserProps> = ({
             </button>
           </form>
 
-          {/* Bottom links and note */}
           <div className="mt-7 pt-5 border-t border-gray-100 w-full text-center flex flex-col gap-2">
             {onSwitchToRegister && (
               <div className="text-xs text-gray-600 font-medium">
@@ -164,7 +158,6 @@ export const LoginUser: React.FC<LoginUserProps> = ({
         </div>
       </main>
 
-      {/* Footer spacer */}
       <footer className="w-full py-3 text-center text-[11px] text-gray-400 select-none">
         SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
       </footer>

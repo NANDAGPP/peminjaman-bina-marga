@@ -49,7 +49,6 @@ const MiniCalendar: React.FC<MiniCalendarProps> = ({
 
   return (
     <div className="w-full max-w-[280px] bg-white rounded-2xl border border-gray-100 shadow-md p-3.5 flex flex-col">
-      {/* Month Navigator Header */}
       <div className="flex items-center justify-between px-2 pb-3 border-b border-[#071d63]/30 mb-2">
         <button
           type="button"
@@ -75,7 +74,6 @@ const MiniCalendar: React.FC<MiniCalendarProps> = ({
         </button>
       </div>
 
-      {/* Days of Week Header */}
       <div className="grid grid-cols-7 gap-1 text-center mb-2">
         {DAYS_OF_WEEK.map((d) => (
           <div
@@ -87,7 +85,6 @@ const MiniCalendar: React.FC<MiniCalendarProps> = ({
         ))}
       </div>
 
-      {/* Calendar Grid */}
       <div className="grid grid-cols-7 gap-1 text-center text-xs">
         {leadingDays.map((d) => (
           <span key={`${idPrefix}-prev-${d}`} className="text-gray-300 py-1">
@@ -164,16 +161,13 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[700px] bg-white rounded-[28px] shadow-2xl p-6 sm:p-8 border border-gray-100 max-h-[92vh] overflow-y-auto">
-        {/* Title */}
         <h2 className="text-xl sm:text-2xl font-black text-[#071d63] text-center mb-2 tracking-tight">
           Tentukan Tanggal dan Waktu Peminjaman
         </h2>
 
-        {/* Decorative Divider Line */}
         <div className="w-full h-1.5 bg-gradient-to-r from-[#fed000] via-[#071d63] to-[#071d63] rounded-full mb-6"></div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Dual Calendar: Tanggal Mulai & Tanggal Selesai */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="flex flex-col items-center">
               <span className="text-sm font-black text-[#071d63] mb-3">
@@ -204,7 +198,6 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
             </div>
           </div>
 
-          {/* Waktu Mulai Section */}
           <div className="pt-2">
             <div className="flex items-center gap-2 mb-3">
               <span className="text-sm font-black text-[#071d63] whitespace-nowrap">
@@ -215,7 +208,6 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
               <div className="w-1.5 h-1.5 rotate-45 bg-[#071d63]"></div>
             </div>
 
-            {/* Dropdown Button */}
             <div className="relative w-full max-w-xs">
               <button
                 type="button"
@@ -245,7 +237,6 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                 </p>
               )}
 
-              {/* Time Options Menu */}
               {timeDropdownOpen && (
                 <div className="absolute left-0 top-14 z-30 w-full bg-white rounded-2xl shadow-xl border border-gray-100 p-2 flex flex-col gap-1 animate-in fade-in duration-150">
                   {TIME_OPTIONS.map((t) => (
@@ -268,7 +259,6 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
             </div>
           </div>
 
-          {/* Action Buttons: Red Batal + Navy Ajukan Peminjaman */}
           <div className="flex items-center justify-between gap-6 pt-4">
             <button
               type="button"

@@ -1,9 +1,5 @@
 import React from "react";
 import NavbarUser from "../NavbarUser/NavbarUser";
-import facebook from "../LoginUser/facebook.svg";
-import instagram from "../LoginUser/instagram.svg";
-import x from "../LoginUser/x.svg";
-import youTube from "../LoginUser/you-tube.svg";
 
 interface BerandaProps {
   currentUser?: {
@@ -50,13 +46,10 @@ export const Beranda: React.FC<BerandaProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-white flex flex-col font-sans selection:bg-[#fed000] selection:text-[#071d63]">
-      {/* Top Navbar */}
       <NavbarUser activePage="beranda" onNavigate={onNavigate as any} currentUser={currentUser} />
 
-      {/* Hero Section */}
       <section className="w-full max-w-[1100px] mx-auto px-6 pt-8 sm:pt-12 pb-14">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
-          {/* Hero Left Content */}
           <div className="w-full lg:w-[56%] flex flex-col items-start text-left z-10">
             <h1 className="text-3xl sm:text-[42px] lg:text-[46px] font-black text-[#071d63] leading-[1.14] tracking-tight mb-5 [font-family:'Poppins',sans-serif] [text-shadow:_0_4px_10px_rgba(7,29,99,0.3)]">
               Kelola Peminjaman <br />
@@ -83,7 +76,6 @@ export const Beranda: React.FC<BerandaProps> = ({
             </button>
           </div>
 
-          {/* Hero Right Visual */}
           <div className="w-full lg:w-[44%] flex justify-end items-center relative">
             <img
               src="/images/hero-glow.png"
@@ -104,7 +96,6 @@ export const Beranda: React.FC<BerandaProps> = ({
         </div>
       </section>
 
-      {/* Section: Kategori Infrastruktur yang Tersedia */}
       <section id="kategori-infrastruktur" className="w-full max-w-[1100px] mx-auto px-6 pt-8 pb-20 scroll-mt-6">
         <div className="text-center">
           <h2 className="text-2xl sm:text-[34px] font-black text-[#071d63] tracking-tight mb-3 [font-family:'Poppins',sans-serif]">
@@ -117,9 +108,7 @@ export const Beranda: React.FC<BerandaProps> = ({
             semuanya tersedia dalam satu sistem yang mudah dan terintegrasi.
           </p>
 
-          {/* 3 Kategori Cards */}
           <div className="flex flex-wrap justify-center gap-7 lg:gap-10">
-            {/* Card Mobil */}
             <div
               onClick={() => handleCategoryAction("Mobil")}
               className="w-[280px] sm:w-[290px] h-[490px] sm:h-[505px] flex flex-col items-center text-center pt-8 pb-8 px-6 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer select-none group rounded-[38px] border border-[#fed000] bg-white shadow-[0_8px_25px_rgba(254,208,0,0.18)] hover:shadow-[0_16px_35px_rgba(254,208,0,0.28)]"
@@ -147,7 +136,6 @@ export const Beranda: React.FC<BerandaProps> = ({
               </div>
             </div>
 
-            {/* Card Motor */}
             <div
               onClick={() => handleCategoryAction("Motor")}
               className="w-[280px] sm:w-[290px] h-[490px] sm:h-[505px] flex flex-col items-center text-center pt-8 pb-8 px-6 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer select-none group rounded-[38px] border border-[#fed000] bg-white shadow-[0_8px_25px_rgba(254,208,0,0.18)] hover:shadow-[0_16px_35px_rgba(254,208,0,0.28)]"
@@ -175,7 +163,6 @@ export const Beranda: React.FC<BerandaProps> = ({
               </div>
             </div>
 
-            {/* Card Ruang */}
             <div
               onClick={() => handleCategoryAction("Ruang")}
               className="w-[280px] sm:w-[290px] h-[490px] sm:h-[505px] flex flex-col items-center text-center pt-8 pb-8 px-6 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer select-none group rounded-[38px] border border-[#fed000] bg-white shadow-[0_8px_25px_rgba(254,208,0,0.18)] hover:shadow-[0_16px_35px_rgba(254,208,0,0.28)]"
@@ -206,7 +193,6 @@ export const Beranda: React.FC<BerandaProps> = ({
         </div>
       </section>
 
-      {/* Section: Dari Proses Manual ke Manajemen Infrastruktur yang Lebih Cerdas */}
       <section className="w-full max-w-[1100px] mx-auto px-6 py-14">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-2xl sm:text-[36px] font-serif font-black text-[#111111] tracking-tight mb-3 leading-tight">
@@ -220,9 +206,7 @@ export const Beranda: React.FC<BerandaProps> = ({
           </p>
         </div>
 
-        {/* 3-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12 items-center">
-          {/* Left Column */}
           <div className="space-y-12 order-2 lg:order-1">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-[#071d63] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm mt-0.5">
@@ -255,7 +239,6 @@ export const Beranda: React.FC<BerandaProps> = ({
             </div>
           </div>
 
-          {/* Center Column */}
           <div className="flex justify-center order-1 lg:order-2">
             <div className="w-full max-w-[340px] sm:max-w-[380px]">
               <img
@@ -266,7 +249,6 @@ export const Beranda: React.FC<BerandaProps> = ({
             </div>
           </div>
 
-          {/* Right Column */}
           <div className="space-y-12 order-3">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-[#fed000] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm mt-0.5">
@@ -303,10 +285,8 @@ export const Beranda: React.FC<BerandaProps> = ({
         </div>
       </section>
 
-      {/* Section: Optimalisasi Pengawasan Aset Infrastruktur */}
       <section className="w-full bg-[#f0f2f5] py-14 sm:py-20 px-4 sm:px-6">
         <div className="w-full max-w-[1060px] mx-auto flex flex-col lg:flex-row items-stretch gap-6 sm:gap-8">
-          {/* Photo Card Left */}
           <div className="w-full lg:w-1/2 rounded-[32px] overflow-hidden shadow-sm">
             <img
               src="/images/pengaduan.png"
@@ -315,7 +295,6 @@ export const Beranda: React.FC<BerandaProps> = ({
             />
           </div>
 
-          {/* White Content Card Right */}
           <div className="w-full lg:w-1/2 rounded-[32px] bg-white p-8 sm:p-12 lg:p-14 flex flex-col justify-center items-start text-left shadow-sm">
             <h2 className="text-2xl sm:text-[34px] lg:text-[38px] font-black text-black tracking-tight leading-[1.15] mb-5 [font-family:'Poppins-ExtraBold',sans-serif]">
               Optimalisasi <br />
@@ -341,10 +320,8 @@ export const Beranda: React.FC<BerandaProps> = ({
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="w-full bg-[#262626] text-white pt-12 pb-7 px-6 mt-auto">
         <div className="w-full max-w-[1050px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          {/* Footer Left: Brand & Quote */}
           <div className="md:col-span-5 flex flex-col">
             <div className="flex items-center gap-3.5 mb-6">
               <img
@@ -369,7 +346,6 @@ export const Beranda: React.FC<BerandaProps> = ({
             </blockquote>
           </div>
 
-          {/* Footer Middle: Contact Info */}
           <div className="md:col-span-5 flex flex-col">
             <h3 className="text-sm sm:text-[15px] font-bold text-white mb-4">
               Alamat Kontak SIPINA
@@ -441,7 +417,6 @@ export const Beranda: React.FC<BerandaProps> = ({
             </ul>
           </div>
 
-          {/* Footer Right: Social Media */}
           <div className="md:col-span-2 flex flex-row md:flex-col justify-start md:justify-center items-center md:items-end gap-3.5 pt-2">
             {[
               { name: "X", icon: x, url: "https://x.com/sipina_jatim" },
@@ -467,7 +442,6 @@ export const Beranda: React.FC<BerandaProps> = ({
           </div>
         </div>
 
-        {/* Divider and Copyright */}
         <div className="w-full max-w-[650px] mx-auto border-t border-gray-600/70 mt-10 mb-4" />
         <div className="w-full max-w-[1050px] mx-auto text-center text-[11px] text-gray-300 font-light">
           Copyright &copy; {new Date().getFullYear()} |{" "}

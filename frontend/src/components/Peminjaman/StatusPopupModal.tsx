@@ -16,7 +16,6 @@ export const StatusPopupModal: React.FC<StatusPopupModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[500px] bg-white rounded-[28px] shadow-2xl p-6 sm:p-8 flex flex-col items-center text-center">
-        {/* Close X Button */}
         <button
           type="button"
           onClick={onClose}
@@ -34,7 +33,6 @@ export const StatusPopupModal: React.FC<StatusPopupModalProps> = ({
           </svg>
         </button>
 
-        {/* Illustration */}
         <div className="w-full h-56 flex items-center justify-center pt-2 pb-4">
           <img
             src={
@@ -47,7 +45,6 @@ export const StatusPopupModal: React.FC<StatusPopupModalProps> = ({
           />
         </div>
 
-        {/* Solid Navy Card Banner */}
         <div className="w-full bg-[#071d63] text-white py-5 px-6 sm:px-8 rounded-2xl flex flex-col items-center shadow-md">
           <h3 className="font-serif text-2xl sm:text-[26px] font-bold mb-2.5 tracking-normal text-white">
             {type === "maintenance" ? "Sedang Dalam Perawatan" : "Sedang Dipinjam"}

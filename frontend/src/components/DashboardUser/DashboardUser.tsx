@@ -24,12 +24,9 @@ export const DashboardUser: React.FC<DashboardUserProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-white flex flex-col justify-between">
-      {/* Navbar */}
       <NavbarUser activePage="beranda" onNavigate={handleNav} currentUser={user} />
 
-      {/* Main Container */}
       <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-10 my-auto">
-        {/* Welcome Banner */}
         <div className="w-full rounded-3xl bg-linear-to-r from-[#071d63] to-[#0c2f9e] p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
           <div className="flex flex-col text-center md:text-left">
             <span className="text-xs uppercase tracking-widest text-[#fed000] font-bold mb-2">
@@ -55,7 +52,6 @@ export const DashboardUser: React.FC<DashboardUserProps> = ({
           </div>
         </div>
 
-        {/* Quick Service Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
@@ -110,7 +106,6 @@ export const DashboardUser: React.FC<DashboardUserProps> = ({
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="w-full py-4 text-center text-xs text-gray-400 select-none">
         SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
       </footer>

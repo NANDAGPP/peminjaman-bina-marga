@@ -85,7 +85,6 @@ export const LoginAdmin: React.FC<LoginAdminProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-[#f4f6fa] flex flex-col font-sans selection:bg-[#fed000] selection:text-[#071d63] relative overflow-hidden">
-      {/* Top Navbar */}
       <div className="w-full relative z-20 pt-5 sm:pt-6">
         <TopNavbarCTA />
         <div className="w-full max-w-[1060px] mx-auto px-4 pt-2 flex justify-end">
@@ -99,9 +98,7 @@ export const LoginAdmin: React.FC<LoginAdminProps> = ({
         </div>
       </div>
 
-      {/* Main Centered Card */}
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6 relative z-10">
-        {/* Background Watermark Logo */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5">
           <img
             src="/images/logo.png"

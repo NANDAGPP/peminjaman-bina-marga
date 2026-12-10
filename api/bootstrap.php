@@ -1,13 +1,9 @@
 <?php
 /**
- * ============================================================
- * Bootstrap Endpoint API
- * ============================================================
- * CORS, sesi, parsing input, otorisasi, dan format respons JSON
- * untuk seluruh file di folder api/.
+ * Bootstrap API: konfigurasi CORS, sesi, input, dan otorisasi.
  */
 
-// Di Vercel setiap file api/*.php bisa dipanggil lewat URL, termasuk file ini.
+// Mencegah file bootstrap dipanggil secara langsung lewat URL.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     http_response_code(404);
     exit;
@@ -17,7 +13,7 @@ define('API_CONTEXT', true);
 
 /**
  * Origin yang boleh memanggil API, diatur lewat ALLOWED_ORIGINS (dipisah koma).
- * Contoh: ALLOWED_ORIGINS="https://peminjaman-binamarga.vercel.app,http://localhost:5173"
+ * Contoh: ALLOWED_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
  */
 function allowed_origins()
 {
@@ -30,7 +26,7 @@ function allowed_origins()
 }
 
 /**
- * Verifikasi apakah origin diizinkan (mendukung custom domain, vercel preview, dan localhost dev)
+ * Verifikasi apakah origin diizinkan (mendukung custom domain dan localhost dev)
  */
 function is_origin_allowed(string $origin): bool
 {
@@ -49,11 +45,6 @@ function is_origin_allowed(string $origin): bool
         if ($origin === "https://{$currentHost}" || $origin === "http://{$currentHost}") {
             return true;
         }
-    }
-
-    // Izinkan subdomain vercel.app resmi (deployment & preview)
-    if (preg_match('/^https:\/\/[a-zA-Z0-9_\-]+\.vercel\.app$/', $origin)) {
-        return true;
     }
 
     // Izinkan localhost / 127.0.0.1 pada port dev umum (5173, 3000, 4173, 8080)

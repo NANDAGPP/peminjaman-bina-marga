@@ -111,7 +111,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[620px] max-h-[94vh] overflow-y-auto bg-white rounded-[28px] shadow-2xl p-6 sm:p-10 border border-gray-100">
-        {/* Header with decorative line */}
         <div className="flex items-center justify-center gap-3 w-full mb-1.5">
           <div className="flex-1 flex items-center">
             <div className="w-1.5 h-1.5 rounded-full bg-gray-400"></div>
@@ -133,7 +132,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Row 1: Nama */}
           <div className="flex items-center gap-4">
             <label className="w-20 sm:w-24 text-sm sm:text-base font-bold text-black shrink-0">
               Nama
@@ -149,7 +147,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             />
           </div>
 
-          {/* Plat / Kode */}
           <div className="flex items-center gap-4">
             <label className="w-20 sm:w-24 text-sm sm:text-base font-bold text-black shrink-0">
               {isRuang ? "Kode" : "Plat"}
@@ -165,7 +162,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             />
           </div>
 
-          {/* Tipe / Lantai */}
           <div className="flex items-center gap-4">
             <label className="w-20 sm:w-24 text-sm sm:text-base font-bold text-black shrink-0">
               {isRuang ? "Lantai" : "Tipe"}
@@ -182,7 +178,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             />
           </div>
 
-          {/* Tahun / Kapasitas */}
           <div className="flex items-center gap-4">
             <label className="w-20 sm:w-24 text-sm sm:text-base font-bold text-black shrink-0">
               {isRuang ? "Kapasitas" : "Tahun"}
@@ -199,7 +194,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             />
           </div>
 
-          {/* Row 5: Foto / Gambar Aset */}
           <div className="flex items-center gap-4">
             <label className="w-20 sm:w-24 text-sm sm:text-base font-bold text-black shrink-0">
               Foto Aset
@@ -255,7 +249,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             </div>
           </div>
 
-          {/* Status Dropdown Pill */}
           <div className="pt-2 relative">
             <button
               type="button"
@@ -276,7 +269,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
               </svg>
             </button>
 
-            {/* Dropdown Options with Backdrop */}
             {statusDropdownOpen && (
               <>
                 <div
@@ -337,7 +329,6 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             )}
           </div>
 
-          {/* Action Buttons: Red Batal + Navy Tambah/Simpan */}
           <div className="flex items-center justify-center gap-5 pt-8">
             <button
               type="button"

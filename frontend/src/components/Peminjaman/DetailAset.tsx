@@ -56,7 +56,6 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Poppins',sans-serif]">
-      {/* Top Bar with Contacts and Socials */}
       <div className="w-full bg-[#222222] text-white text-xs sm:text-sm py-3 px-4 sm:px-8 border-b border-gray-800">
         <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4 sm:gap-8">
@@ -104,7 +103,6 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
         </div>
       </div>
 
-      {/* Sub Header with SIPINA Logo */}
       <div className="w-full bg-white border-b border-gray-100 py-3.5 px-6 sm:px-12">
         <div className="max-w-[1280px] mx-auto flex items-center">
           <div className="flex items-center gap-3.5">
@@ -125,7 +123,6 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
         </div>
       </div>
 
-      {/* Main Content */}
       <main className="w-full max-w-[1280px] mx-auto px-6 sm:px-12 py-6 sm:py-10 flex-1 flex flex-col justify-center">
         {showBookingPanel ? (
           <div className="max-w-[820px] mx-auto w-full">
@@ -137,7 +134,6 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pt-2">
-            {/* Left Column: Back button + Vehicle Showcase & Name Badge */}
             <div className="lg:col-span-6 flex flex-col">
               <div className="mb-4 sm:mb-6">
                 <button
@@ -187,7 +183,6 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Specifications & Pinjam Button */}
             <div className="lg:col-span-6 flex flex-col lg:pt-14">
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] mb-8">
                 Deskripsi & Spesifikasi
@@ -267,7 +262,6 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
         )}
       </main>
 
-      {/* Status Modal */}
       <StatusPopupModal
         asset={asset}
         type={modalType}

@@ -311,7 +311,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
       onLogout={onLogout}
     >
       <div className="w-full">
-        {/* Banner informasi role super admin */}
         {isSuperAdmin && (
           <div className="mb-4 px-5 py-3.5 bg-[#071d63] text-white rounded-2xl flex items-center justify-between shadow-xs border border-white/10">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
@@ -352,7 +351,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
           </div>
         )}
 
-        {/* Search Bar */}
         <div className="flex items-center justify-between gap-4 mb-4">
           <div className="relative w-full max-w-sm">
             <input
@@ -377,13 +375,11 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
           </div>
         </div>
 
-        {/* Table Container Card */}
         <div className="w-full bg-white rounded-[28px] sm:rounded-[32px] border border-gray-200/90 shadow-[0_6px_25px_rgba(0,0,0,0.04)] overflow-hidden pb-12 min-h-[520px]">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b-2 border-black/90">
-                  {/* Column 1: Header No. */}
                   <th className="py-4 sm:py-5 px-6 sm:px-8 font-black text-black text-sm sm:text-base tracking-tight w-[140px]">
                     No.
                   </th>
@@ -410,7 +406,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
                       key={user.id}
                       className="border-b-2 border-black/90 hover:bg-[#f8fafd]/80 transition-colors"
                     >
-                      {/* Number + Circular Avatar with Gold Ring */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8">
                         <div className="flex items-center gap-4 sm:gap-5">
                           <span className="font-black text-black text-base sm:text-lg shrink-0 w-6 text-right">
@@ -432,22 +427,18 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
                         </div>
                       </td>
 
-                      {/* Nama */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8 font-bold text-gray-800 text-sm sm:text-[15px] leading-snug select-none">
                         {user.nama}
                       </td>
 
-                      {/* No. telepon */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8 font-medium text-gray-700 text-sm sm:text-[15px]">
                         {user.noHp}
                       </td>
 
-                      {/* Password */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8 font-black text-gray-800 text-sm sm:text-base tracking-widest select-none">
                         *********
                       </td>
 
-                      {/* Role & Akses Badge + Promote/Demote Action Button */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8">
                         <div className="flex flex-wrap items-center gap-2">
                           {user.adminRole === "super_admin" ? (
@@ -502,7 +493,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
                         </div>
                       </td>
 
-                      {/* Action Hapus */}
                       <td className="py-4 sm:py-5 px-6 sm:px-8 text-right">
                         <button
                           type="button"
@@ -552,7 +542,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
         </div>
       </div>
 
-      {/* Modal Form Tambah / Edit User */}
       <UserFormModal
         isOpen={formOpen}
         isEdit={isEdit}
@@ -572,7 +561,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
         onSave={handleSaveUser}
       />
 
-      {/* Modal Konfirmasi Hapus User */}
       <ActionConfirmModal
         isOpen={deleteModalOpen}
         type="hapus"
@@ -582,7 +570,6 @@ export const KelolaUser: React.FC<KelolaUserProps> = ({
         onClose={() => setDeleteModalOpen(false)}
       />
 
-      {/* Modal Konfirmasi Promosi / Cabut Status Admin */}
       <ActionConfirmModal
         isOpen={roleModalOpen}
         type={roleActionType === "promote" ? "terima" : "hapus"}

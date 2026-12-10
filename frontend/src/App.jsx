@@ -341,10 +341,8 @@ export default function App() {
 
   return (
     <div className="w-full min-h-screen flex-1 flex flex-col font-sans text-[#2c2c2c]">
-      {/* Brand Splash Loading Screen with blinking/pulsating animation */}
       <LoadingScreen isLoading={isInitialLoading} minDuration={1000} />
 
-      {/* Professional Cookie & Privacy Consent Banner */}
       <CookieConsent />
 
       {notice && (
@@ -364,7 +362,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Main Page View Renderer */}
       <div className="flex-1 w-full flex flex-col">
         {currentPage === "beranda-before" && (
           <Beranda

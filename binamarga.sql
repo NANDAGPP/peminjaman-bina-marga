@@ -16,9 +16,10 @@ CREATE TABLE IF NOT EXISTS `admin` (
   `role` VARCHAR(50) NOT NULL DEFAULT 'admin'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Seed default admin (Password: admin123 -> md5: 0192023a7bbd73250516f069df18b500)
+-- Seed default admin (Username: admin, Password: admin123)
+-- Hash password mendukung BCRYPT ($2y$10$8/up4aKvlNzgoGG1T08c8ehbv1FAZ9ZFaiV0QSfWSCF0kcajYoy6i)
 INSERT INTO `admin` (`id_admin`, `username`, `nip`, `password`, `foto`, `role`) VALUES
-(1, 'admin', '198001012005011001', '0192023a7bbd73250516f069df18b500', 'default.png', 'super_admin')
+(1, 'admin', '198001012005011001', '$2y$10$8/up4aKvlNzgoGG1T08c8ehbv1FAZ9ZFaiV0QSfWSCF0kcajYoy6i', 'default.png', 'super_admin')
 ON DUPLICATE KEY UPDATE `username`=VALUES(`username`), `role`=VALUES(`role`);
 
 -- --------------------------------------------------------
@@ -33,11 +34,6 @@ CREATE TABLE IF NOT EXISTS `user` (
   `foto` VARCHAR(255) DEFAULT 'default.png'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Seed default user (Password: user123 -> md5: 6ad14ba9986e3615423dfca256d04e3f)
-INSERT INTO `user` (`id_user`, `username`, `nip`, `no_hp`, `password`, `foto`) VALUES
-(1, 'pegawai', '199002022015021002', '081234567890', '6ad14ba9986e3615423dfca256d04e3f', 'default.png')
-ON DUPLICATE KEY UPDATE `username`=VALUES(`username`);
-
 -- --------------------------------------------------------
 -- Table structure for table `ruangan`
 -- --------------------------------------------------------
@@ -50,15 +46,9 @@ CREATE TABLE IF NOT EXISTS `ruangan` (
   `kapasitas` INT NOT NULL,
   `gambar` VARCHAR(255) NOT NULL,
   `status` ENUM('Tersedia', 'Dipinjam', 'Maintenance') DEFAULT 'Tersedia',
-  `last_edit` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `last_edit` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `fasilitas` VARCHAR(255) DEFAULT 'AC, Proyektor, Sound System, Meja & Kursi'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- Seed sample data for ruangan
-INSERT INTO `ruangan` (`id`, `id_ruangan`, `nama`, `lantai`, `kode`, `kapasitas`, `gambar`, `status`) VALUES
-(1, 1, 'Ruang Rapat Utama', 'Lantai 2', 'R-201', 30, 'images/ruangrapat.png', 'Tersedia'),
-(2, 2, 'Ruang Seminar Bina Marga', 'Lantai 3', 'R-301', 50, 'images/ruangrapat.png', 'Tersedia'),
-(3, 3, 'Ruang Pertemuan Khusus', 'Lantai 1', 'R-102', 15, 'images/ruangrapat.png', 'Tersedia')
-ON DUPLICATE KEY UPDATE `nama`=VALUES(`nama`);
 
 -- --------------------------------------------------------
 -- Table structure for table `kendaraan`
@@ -73,16 +63,10 @@ CREATE TABLE IF NOT EXISTS `kendaraan` (
   `no_mesin` VARCHAR(100) NOT NULL,
   `no_rangka` VARCHAR(100) NOT NULL,
   `status` ENUM('Tersedia', 'Dipinjam', 'Maintenance') DEFAULT 'Tersedia',
-  `gambar` VARCHAR(255) NOT NULL
+  `gambar` VARCHAR(255) NOT NULL,
+  `kapasitas` VARCHAR(50) DEFAULT '5 Orang',
+  `bahan_bakar` VARCHAR(50) DEFAULT 'Bensin / Pertamax'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- Seed sample data for kendaraan
-INSERT INTO `kendaraan` (`id_kendaraan`, `kategori`, `nama`, `plat`, `tipe`, `tahun`, `no_mesin`, `no_rangka`, `status`, `gambar`) VALUES
-(1, 'Mobil', 'Toyota Innova Reborn', 'L 1234 BM', 'Minivan / MPV', '2021', '2KD1234567', 'MHF1234567890', 'Tersedia', 'images/innova.png'),
-(2, 'Mobil', 'Toyota Hilux Double Cabin', 'L 5678 BM', 'Pickup 4x4', '2022', '1GD9876543', 'MR09876543210', 'Tersedia', 'images/hilux.png'),
-(3, 'Motor', 'Honda Vario 160', 'L 4321 BM', 'Matic', '2023', 'KF12E1234567', 'MH1KF12345678', 'Tersedia', 'images/vario.png'),
-(4, 'Motor', 'Yamaha NMAX 155', 'L 8765 BM', 'Matic', '2022', 'G3J1E7654321', 'MH3G312345678', 'Tersedia', 'images/nmax.png')
-ON DUPLICATE KEY UPDATE `nama`=VALUES(`nama`);
 
 -- --------------------------------------------------------
 -- Table structure for table `peminjaman`
@@ -115,4 +99,24 @@ CREATE TABLE IF NOT EXISTS `pengaduan` (
   `keluhan` TEXT NOT NULL,
   `status` VARCHAR(50) DEFAULT 'Belum',
   `tanggal` DATE NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+-- Table structure for table `login_attempts`
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `login_attempts` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `ip_address` VARCHAR(45) NOT NULL,
+  `attempted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX `idx_login_attempts_ip` (`ip_address`, `attempted_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+-- Table structure for table `sessions`
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `sessions` (
+  `id` VARCHAR(128) NOT NULL PRIMARY KEY,
+  `data` MEDIUMTEXT NOT NULL,
+  `last_activity` BIGINT NOT NULL,
+  INDEX `idx_sessions_last_activity` (`last_activity`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

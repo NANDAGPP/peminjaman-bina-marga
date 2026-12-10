@@ -142,7 +142,6 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
       onLogout={onLogout}
     >
       <div className="w-full">
-        {/* Table Container Card */}
         <div className="w-full bg-white rounded-2xl border border-gray-200 shadow-xs p-6 pb-28 min-h-[500px]">
           {errorMessage && (
             <p
@@ -171,27 +170,22 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
                   return (
                     <React.Fragment key={item.id}>
                       <tr className="hover:bg-gray-50/70 transition-colors">
-                        {/* Number */}
                         <td className="py-5 px-4 font-extrabold text-black text-sm">
                           {String(itemNumber).padStart(2, "0")}.
                         </td>
 
-                        {/* Nama */}
                         <td className="py-5 px-6 font-medium text-gray-900 text-sm">
                           {item.nama}
                         </td>
 
-                        {/* NIP */}
                         <td className="py-5 px-6 font-medium text-gray-800 text-sm">
                           {item.nip}
                         </td>
 
-                        {/* Keluhan */}
                         <td className="py-5 px-6 font-medium text-gray-800 text-sm">
                           {item.keluhan}
                         </td>
 
-                        {/* Status Select */}
                         <td className="py-5 px-6">
                           <div className="relative inline-flex items-center">
                             <select
@@ -221,7 +215,6 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
                                 Selesai
                               </option>
                             </select>
-                            {/* White dropdown arrow */}
                             <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-white flex items-center">
                               {isUpdatingStatus === item.id ? (
                                 <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -244,10 +237,8 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
                           </div>
                         </td>
 
-                        {/* Action Icons: Navy Download Tray + Red Trash Can */}
                         <td className="py-5 px-4">
                           <div className="flex items-center justify-end gap-3.5">
-                            {/* Navy Download Tray Icon */}
                             <button
                               type="button"
                               onClick={() => handleDownloadReport(item)}
@@ -269,7 +260,6 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
                               </svg>
                             </button>
 
-                            {/* Red Trash Can Icon */}
                             <button
                               type="button"
                               onClick={() => handleOpenDelete(item)}
@@ -289,7 +279,6 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
                         </td>
                       </tr>
 
-                      {/* Decorative Line Divider */}
                       <tr>
                         <td colSpan={6} className="p-0">
                           <div className="w-full h-px bg-gray-300 relative my-2">
@@ -327,7 +316,6 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
         </div>
       </div>
 
-      {/* Modal Konfirmasi Hapus Laporan */}
       <ActionConfirmModal
         isOpen={deleteModalOpen}
         type="hapus"
@@ -337,7 +325,6 @@ export const AdminPengaduan: React.FC<AdminPengaduanProps> = ({
         onClose={() => setDeleteModalOpen(false)}
       />
 
-      {/* Official Letterhead Report Modal */}
       <LaporanPengaduanModal
         isOpen={previewModalOpen}
         item={previewItem}

@@ -150,9 +150,7 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
         )}
 
         <div className="space-y-6">
-          {/* Header Profil & Role */}
           <div className="w-full bg-white rounded-3xl border border-gray-200/80 shadow-xs overflow-hidden">
-            {/* Wide Building Photo */}
             <div className="w-full h-44 sm:h-64 overflow-hidden bg-gray-900 relative">
               <img
                 src="/images/admin_banner.png"
@@ -164,9 +162,7 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
               />
             </div>
 
-            {/* Avatar & Role Info Section */}
             <div className="px-6 sm:px-10 pb-6 pt-0 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-14 relative">
-              {/* Avatar Admin */}
               <div className="relative -mt-14 sm:-mt-16 w-28 h-28 sm:w-36 sm:h-36 shrink-0">
                 <div
                   onClick={() => setIsKarakterModalOpen(true)}
@@ -183,7 +179,6 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
                   />
                 </div>
 
-                {/* Pencil Edit Badge */}
                 <button
                   type="button"
                   onClick={(e) => {
@@ -203,7 +198,6 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
                 </button>
               </div>
 
-              {/* Role & Hak Akses Text */}
               <div className="flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-14 pt-2">
                 <div>
                   <span className="text-base sm:text-lg font-extrabold text-black">
@@ -222,10 +216,8 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
             </div>
           </div>
 
-          {/* Detail Akun */}
           <div className="w-full bg-white rounded-3xl border border-gray-200/80 shadow-xs p-8 sm:p-12">
             <div className="space-y-6">
-              {/* Row 1: Username with Edit Akun Button */}
               <div className="pb-4 border-b border-black flex items-center justify-between gap-4">
                 <div className="grid grid-cols-[140px_20px_1fr] sm:grid-cols-[180px_20px_1fr] items-center text-sm sm:text-base text-black flex-1">
                   <span className="font-normal text-gray-800">Username</span>
@@ -255,7 +247,6 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
                 </button>
               </div>
 
-              {/* Row 2: NIP */}
               <div className="pb-4 border-b border-black">
                 <div className="grid grid-cols-[140px_20px_1fr] sm:grid-cols-[180px_20px_1fr] items-center text-sm sm:text-base text-black">
                   <span className="font-normal text-gray-800">NIP</span>
@@ -266,7 +257,6 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
                 </div>
               </div>
 
-              {/* Row 3: Password */}
               <div className="pb-4 border-b border-black">
                 <div className="grid grid-cols-[140px_20px_1fr] sm:grid-cols-[180px_20px_1fr] items-center text-sm sm:text-base text-black">
                   <span className="font-normal text-gray-800">Password</span>
@@ -281,7 +271,6 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
         </div>
       </div>
 
-      {/* Modal Pilih Karakter Profil */}
       <PilihKarakterModal
         isOpen={isKarakterModalOpen}
         currentAvatar={displayAvatar}
@@ -289,7 +278,6 @@ export const ProfileAdmin: React.FC<ProfileAdminProps> = ({
         onSelect={handleSelectKarakter}
       />
 
-      {/* Modal Edit Profil */}
       {isEditModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="relative w-full max-w-[500px] bg-white rounded-[28px] shadow-2xl p-6 sm:p-8 border border-gray-100">

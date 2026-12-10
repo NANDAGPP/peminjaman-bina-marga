@@ -94,7 +94,6 @@ export const NavbarUser: React.FC<NavbarUserProps> = ({ activePage, onNavigate, 
   return (
     <header className="w-full max-w-[1100px] mx-auto px-4 sm:px-6 pt-4 sm:pt-6 relative z-50">
       <div className="w-full rounded-[22px] bg-[#fed000] px-4 sm:px-7 py-3 sm:py-3.5 flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
-        {/* Left branding */}
         <div
           onClick={() => onNavigate("beranda")}
           className="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none"
@@ -110,7 +109,6 @@ export const NavbarUser: React.FC<NavbarUserProps> = ({ activePage, onNavigate, 
           </div>
         </div>
 
-        {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-9">
           {navItems.map((item) => {
             const isActive = activePage === item.key;
@@ -132,10 +130,8 @@ export const NavbarUser: React.FC<NavbarUserProps> = ({ activePage, onNavigate, 
           })}
         </nav>
 
-        {/* Right side: Profile Avatar + Mobile Hamburger Button */}
         <div className="flex items-center gap-2 sm:gap-3">
 
-          {/* Profile Circle Avatar Button */}
           <button
             type="button"
             onClick={() => onNavigate(currentUser ? "profile" : "login")}
@@ -153,7 +149,6 @@ export const NavbarUser: React.FC<NavbarUserProps> = ({ activePage, onNavigate, 
             />
           </button>
 
-          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -173,7 +168,6 @@ export const NavbarUser: React.FC<NavbarUserProps> = ({ activePage, onNavigate, 
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden mt-2 w-full rounded-2xl bg-white border border-[#fed000] shadow-xl p-4 flex flex-col gap-2 animate-in fade-in slide-in-from-top-2 duration-200">
           {navItems.map((item) => {

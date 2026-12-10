@@ -54,12 +54,9 @@ export const FAQ: React.FC<FAQProps> = ({ onNavigate, currentUser }) => {
 
   return (
     <div className="min-h-screen w-full bg-white flex flex-col justify-between">
-      {/* Top Navbar */}
       <NavbarUser activePage="faq" onNavigate={onNavigate} currentUser={currentUser} />
 
-      {/* Main FAQ content */}
       <main className="w-full max-w-[1280px] mx-auto px-6 sm:px-12 py-10 sm:py-14 my-auto">
-        {/* FAQ Header title */}
         <div className="flex items-center gap-4 mb-8 sm:mb-10">
           <img
             src="/images/faq1.png"
@@ -72,13 +69,11 @@ export const FAQ: React.FC<FAQProps> = ({ onNavigate, currentUser }) => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
-          {/* Left Accordion Column */}
           <section className="lg:col-span-7 flex flex-col space-y-4 w-full">
             {faqData.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div key={item.id} className="w-full transition-all duration-200">
-                  {/* Accordion Question Header */}
                   <button
                     type="button"
                     onClick={() => toggleAccordion(item.id)}
@@ -103,7 +98,6 @@ export const FAQ: React.FC<FAQProps> = ({ onNavigate, currentUser }) => {
                     </span>
                   </button>
 
-                  {/* Accordion Answer Body */}
                   {isOpen && (
                     <div className="mt-2 rounded-2xl bg-[#fed000] text-[#071d63] px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base leading-relaxed font-semibold shadow-sm animate-fade-in font-['Poppins',sans-serif]">
                       {item.answer}
@@ -114,7 +108,6 @@ export const FAQ: React.FC<FAQProps> = ({ onNavigate, currentUser }) => {
             })}
           </section>
 
-          {/* Right Illustration Column */}
           <aside className="lg:col-span-5 flex justify-center lg:justify-end items-end">
             <div className="w-full max-w-[440px] lg:max-w-[480px]">
               <img
@@ -127,7 +120,6 @@ export const FAQ: React.FC<FAQProps> = ({ onNavigate, currentUser }) => {
         </div>
       </main>
 
-      {/* Footer spacer */}
       <footer className="w-full py-4 text-center text-xs text-gray-400 select-none">
         SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
       </footer>

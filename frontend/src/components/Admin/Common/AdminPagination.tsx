@@ -17,7 +17,6 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
 
   return (
     <div className="flex items-center justify-center gap-2 pt-6 pb-2 select-none">
-      {/* Tombol Halaman Sebelumnya */}
       <button
         type="button"
         disabled={currentPage <= 1}
@@ -31,7 +30,6 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
         </svg>
       </button>
 
-      {/* Tombol Angka Halaman */}
       {pages.map((p) => {
         const isActive = p === currentPage;
         return (
@@ -50,7 +48,6 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
         );
       })}
 
-      {/* Tombol Halaman Berikutnya */}
       <button
         type="button"
         disabled={currentPage >= pagesCount}

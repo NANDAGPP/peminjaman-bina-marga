@@ -1,7 +1,6 @@
 # Sistem Peminjaman Aset & Pengaduan Kendala
 ### Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur
 
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?style=flat&logo=vercel&logoColor=white)](https://peminjaman-binamarga.vercel.app)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -9,8 +8,6 @@
 [![Tests](https://img.shields.io/badge/Vitest-100%25%20Passed%20(19%20suites%20--%20116%20tests)-4CAF50?style=flat&logo=vitest&logoColor=white)](https://vitest.dev/)
 
 Aplikasi web modern untuk tata kelola reservasi, peminjaman kendaraan dan ruangan dinas, serta pelaporan pengaduan kendala fasilitas di lingkungan **Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur**.
-
-🌐 **Aplikasi Live**: [https://peminjaman-binamarga.vercel.app](https://peminjaman-binamarga.vercel.app)
 
 ---
 
@@ -51,11 +48,11 @@ Aplikasi web modern untuk tata kelola reservasi, peminjaman kendaraan dan ruanga
   * TypeScript & JSX
   * Tailwind CSS (Palet warna resmi: Navy `#071d63`, Kuning Emas `#fed000`, Merah `#ff0000`)
 * **Backend**:
-  * PHP 8.x (Arsitektur Serverless Functions untuk Vercel / Native PHP untuk Apache)
+  * PHP 8.x (Native PHP / Apache / Nginx / PHP Built-in Server)
   * PHPWord (`phpoffice/phpword`) untuk pembuatan dokumen `.docx`
   * PDO Database Driver
 * **Database**:
-  * PostgreSQL (Supabase / Neon Database untuk Cloud Production)
+  * PostgreSQL (Supabase / Neon / PostgreSQL Server)
   * MySQL / MariaDB (Kompatibel untuk pengembangan lokal / XAMPP)
 * **Keamanan**:
   * Proteksi CSRF Token pada seluruh endpoint mutasi data (`POST`, `PUT`, `DELETE`).
@@ -115,19 +112,19 @@ Aplikasi web modern untuk tata kelola reservasi, peminjaman kendaraan dan ruanga
 
 ```plaintext
 Peminjaman-Bina-Marga-main/
-├── api/                     # Backend API serverless (Auth, Aset, Peminjaman, Pengaduan, Users)
+├── api/                     # Backend API (Auth, Aset, Peminjaman, Pengaduan, Users)
 ├── frontend/                # Sumber kode frontend React + Vite
 │   ├── public/              # Aset statis dan favicon
 │   ├── src/
 │   │   ├── components/      # Komponen UI (Admin, User, Peminjaman, Pengaduan, Profile)
 │   │   ├── services/        # Service API client & penanganan CSRF
-│   │   └── test/            # Unit & integration test suites (16 test files)
+│   │   └── test/            # Unit & integration test suites (19 test suites)
 │   └── package.json
 ├── images/                  # Aset grafis, ikon, dan ilustrasi UI
 ├── uploads/                 # Berkas gambar aset dinas
-├── binamarga.sql            # Skema dan data awal MySQL
-├── binamarga_postgresql.sql # Skema dan data awal PostgreSQL
-├── vercel.json              # Konfigurasi deployment Vercel Serverless
+├── binamarga.sql            # Skema DDL bersih MySQL
+├── binamarga_postgresql.sql # Skema DDL bersih PostgreSQL
+├── reset_database.sql       # Skrip pengosongan/reset tabel (MySQL & PostgreSQL)
 └── README.md
 ```
 

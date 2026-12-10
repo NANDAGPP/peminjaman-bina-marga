@@ -435,9 +435,7 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
       onLogout={onLogout}
     >
       <div className="w-full">
-        {/* Table Container Card */}
         <div className="w-full bg-white rounded-2xl border border-gray-200 shadow-xs p-6 pb-28 min-h-[500px]">
-          {/* Category Filter Tabs: Mobil, Motor, Ruangan */}
           <div className="flex items-center gap-5 mb-8">
             {(["Mobil", "Motor", "Ruangan"] as const).map((tab) => {
               const isActive = activeTab === tab;
@@ -466,7 +464,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
             </p>
           )}
 
-          {/* Table Data */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
               <thead>
@@ -495,7 +492,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
                       key={item.id_peminjaman}
                       className="border-b border-black hover:bg-gray-50/70 transition-colors"
                     >
-                      {/* Number + Vehicle Thumbnail */}
                       <td className="py-3.5 px-3">
                         <div className="flex items-center gap-2">
                           <span className="font-extrabold text-black text-sm">
@@ -520,37 +516,30 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
                         </div>
                       </td>
 
-                      {/* Nama */}
                       <td className="py-3.5 px-4 font-bold text-gray-900 uppercase">
                         {item.namaAset}
                       </td>
 
-                      {/* Plat / Kode */}
                       <td className="py-3.5 px-4 font-medium text-gray-800 uppercase">
                         {item.kodeAset}
                       </td>
 
-                      {/* Tipe / Lantai */}
                       <td className="py-3.5 px-4 font-medium text-gray-800 uppercase max-w-[220px]">
                         {item.tipeAset}
                       </td>
 
-                      {/* Tahun / Kapasitas */}
                       <td className="py-3.5 px-4 font-medium text-gray-800">
                         {item.tahunAset}
                       </td>
 
-                      {/* Status Badge */}
                       <td className="py-3.5 px-4">
                         {renderStatusBadge(item.status)}
                       </td>
 
-                      {/* Action Buttons */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center justify-end gap-2.5">
                           {isDiproses && (
                             <>
-                              {/* Tombol Tolak */}
                               <button
                                 type="button"
                                 onClick={() => handleOpenTolak(item)}
@@ -564,7 +553,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
                                 />
                               </button>
 
-                              {/* Tombol Setujui */}
                               <button
                                 type="button"
                                 onClick={() => handleOpenAcc(item)}
@@ -580,7 +568,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
                             </>
                           )}
 
-                          {/* Tombol Hapus Record Peminjaman */}
                           <button
                             type="button"
                             onClick={() => handleOpenDelete(item)}
@@ -627,7 +614,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
         </div>
       </div>
 
-      {/* Modal Konfirmasi Persetujuan */}
       <ActionConfirmModal
         isOpen={accModalOpen}
         type="setujui"
@@ -637,7 +623,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
         onClose={() => setAccModalOpen(false)}
       />
 
-      {/* Modal Alasan Penolakan */}
       <TolakReasonModal
         isOpen={tolakModalOpen}
         title="Penolakan Peminjaman"
@@ -646,7 +631,6 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
         onClose={() => setTolakModalOpen(false)}
       />
 
-      {/* Modal Konfirmasi Hapus Data Peminjaman */}
       <ActionConfirmModal
         isOpen={deleteModalOpen}
         type="hapus"

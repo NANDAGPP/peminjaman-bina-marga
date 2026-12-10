@@ -219,7 +219,6 @@ export const PeminjamanAset: React.FC<PeminjamanAsetProps> = ({
         )}
       </main>
 
-      {/* Modal Kalender Peminjaman */}
       <BookingCalendarModal
         isOpen={bookingModalOpen}
         asset={selectedAsset}
@@ -230,7 +229,6 @@ export const PeminjamanAset: React.FC<PeminjamanAsetProps> = ({
         onSubmit={handleBookingSubmit}
       />
 
-      {/* Modal Status Popup */}
       <StatusPopupModal
         asset={modalAsset}
         type={modalType}

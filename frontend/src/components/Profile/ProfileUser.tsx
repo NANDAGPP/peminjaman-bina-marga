@@ -326,10 +326,8 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
       </div>
 
       <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col md:flex-row gap-6 items-start">
-        {/* Left Navigation Sidebar */}
         <aside className="w-full md:w-[220px] flex flex-col justify-between self-stretch shrink-0">
           <div className="bg-white rounded-3xl p-4 shadow-sm border border-gray-200/80 flex flex-col gap-4">
-            {/* Tab Profil */}
             <button
               type="button"
               onClick={() => setActiveTab("profil")}
@@ -342,7 +340,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
               Profil
             </button>
 
-            {/* Tab Riwayat */}
             <button
               type="button"
               onClick={() => setActiveTab("riwayat")}
@@ -355,7 +352,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
               Riwayat
             </button>
 
-            {/* Tab Status */}
             <button
               type="button"
               onClick={() => setActiveTab("status")}
@@ -369,7 +365,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             </button>
           </div>
 
-          {/* Keluar Button */}
           <div className="mt-8 md:mt-auto pt-4">
             <button
               type="button"
@@ -386,7 +381,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
           </div>
         </aside>
 
-        {/* Right Main Content Card */}
         <section className="flex-1 bg-white rounded-3xl border border-gray-200/80 shadow-xs p-6 sm:p-8 w-full min-h-[540px]">
           {errorMessage && activeTab !== "profil" && (
             <p
@@ -397,10 +391,8 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             </p>
           )}
 
-          {/* Tab Profil */}
           {activeTab === "profil" && (
             <div>
-              {/* Header Banner */}
               <div className="w-full h-[190px] sm:h-[230px] rounded-2xl sm:rounded-3xl overflow-hidden relative shadow-2xs">
                 <img
                   src="/images/header_profil.png?v=3"
@@ -412,7 +404,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                 />
               </div>
 
-              {/* Avatar & Edit Button Row */}
               <div className="flex items-end justify-between -mt-[68px] sm:-mt-[84px] mb-6 px-4 sm:px-6 relative z-10">
                 <div className="relative">
                   <div
@@ -460,9 +451,7 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                 </button>
               </div>
 
-              {/* 4 Info Rows */}
               <div className="px-4 sm:px-6 pt-2">
-                {/* Username */}
                 <div className="grid grid-cols-12 items-center text-sm sm:text-base py-3.5 border-b border-gray-300">
                   <span className="col-span-3 sm:col-span-2 text-gray-800 font-medium shrink-0">
                     Username
@@ -473,7 +462,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                   </span>
                 </div>
 
-                {/* NIP */}
                 <div className="grid grid-cols-12 items-center text-sm sm:text-base py-3.5 border-b border-gray-300">
                   <span className="col-span-3 sm:col-span-2 text-gray-800 font-medium shrink-0">
                     NIP
@@ -484,7 +472,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                   </span>
                 </div>
 
-                {/* No.Tlpn */}
                 <div className="grid grid-cols-12 items-center text-sm sm:text-base py-3.5 border-b border-gray-300">
                   <span className="col-span-3 sm:col-span-2 text-gray-800 font-medium shrink-0">
                     No.Tlpn
@@ -495,7 +482,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                   </span>
                 </div>
 
-                {/* Password */}
                 <div className="grid grid-cols-12 items-center text-sm sm:text-base py-3.5 border-b border-gray-300">
                   <span className="col-span-3 sm:col-span-2 text-gray-800 font-medium shrink-0">
                     Password
@@ -509,13 +495,11 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             </div>
           )}
 
-          {/* Tab Riwayat */}
           {activeTab === "riwayat" && (
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-center tracking-wider text-[#1e293b] uppercase mb-4">
                 - RIWAYAT PEMINJAMAN ANDA -
               </h2>
-              {/* Split Dual-Color Bar */}
               <div className="w-full h-1 flex mb-8 rounded-full overflow-hidden">
                 <div className="w-[18%] bg-[#fde047]"></div>
                 <div className="flex-1 bg-[#071d63]"></div>
@@ -544,7 +528,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                         </strong>
                       </p>
                     </div>
-                    {/* Divider Line */}
                     <div className="w-full h-px bg-gray-300 my-6"></div>
                   </div>
                 ))}
@@ -552,19 +535,16 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             </div>
           )}
 
-          {/* Tab Status */}
           {activeTab === "status" && (
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-center tracking-wider text-[#1e293b] uppercase mb-4">
                 - LIHAT STATUS PEMINJAMAN AKTIF -
               </h2>
-              {/* Split Dual-Color Bar */}
               <div className="w-full h-1 flex mb-5 rounded-full overflow-hidden">
                 <div className="w-[18%] bg-[#fde047]"></div>
                 <div className="flex-1 bg-[#071d63]"></div>
               </div>
 
-              {/* Info Notice */}
               <div className="flex items-center gap-1.5 text-gray-500 text-xs sm:text-sm mb-4 px-2">
                 <img
                   src="/images/info.png"
@@ -574,7 +554,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                 <span>Jika Peminjaman Anda telah disetujui. Silakan ambil aset sesuai jadwal.</span>
               </div>
 
-              {/* Dark Navy Table Header Bar */}
               <div className="bg-[#071d63] text-white rounded-xl py-2.5 px-6 grid grid-cols-12 items-center mb-6 shadow-2xs">
                 <div className="col-span-6 sm:col-span-7 font-bold text-sm sm:text-base">
                   Detail Data
@@ -585,14 +564,12 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                 <div className="col-span-3 sm:col-span-2"></div>
               </div>
 
-              {/* Status Loan Items */}
               <div className="flex flex-col">
                 {activeLoans.map((item, idx) => {
                   const meta = getStatusMeta(item.status_pengajuan);
                   return (
                     <div key={item.id_peminjaman || idx}>
                       <div className="grid grid-cols-12 items-center px-2 sm:px-4 py-2 gap-2">
-                        {/* Detail Data Column */}
                         <div className="col-span-6 sm:col-span-7 text-xs sm:text-sm text-gray-800 leading-relaxed">
                           <p>
                             {item.jenis_aset === "Mobil"
@@ -614,7 +591,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                           </p>
                         </div>
 
-                        {/* Status Column */}
                         <div className="col-span-3 sm:col-span-3 flex flex-col items-center justify-center text-center">
                           <img
                             src={meta.icon}
@@ -626,7 +602,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                           </span>
                         </div>
 
-                        {/* Action Column */}
                         <div className="col-span-3 sm:col-span-2 flex justify-end items-center">
                           {meta.action === "batalkan" && (
                             <button
@@ -648,7 +623,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                           )}
                         </div>
                       </div>
-                      {/* Divider Line */}
                       <div className="w-full h-px bg-gray-300 my-6"></div>
                     </div>
                   );
@@ -659,7 +633,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
         </section>
       </main>
 
-      {/* Edit Akun Modal */}
       <EditAkunModal
         isOpen={editAkunOpen}
         initialPhone={phone}
@@ -682,7 +655,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
         }}
       />
 
-      {/* Pilih Karakter Profil Modal */}
       <PilihKarakterModal
         isOpen={pilihKarakterOpen}
         currentAvatar={avatar}
@@ -705,7 +677,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
         }}
       />
 
-      {/* Modal Batalkan Pinjaman */}
       <BatalkanPinjamanModal
         isOpen={batalkanOpen}
         onConfirm={handleConfirmCancelLoan}
@@ -715,7 +686,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
         }}
       />
 
-      {/* Modal Kembalikan Barang */}
       <KembalikanBarangModal
         isOpen={kembalikanOpen}
         onConfirm={handleConfirmReturnLoan}
@@ -725,7 +695,6 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
         }}
       />
 
-      {/* Logout Modal */}
       <LogoutModal
         isOpen={logoutOpen}
         onConfirm={async () => {

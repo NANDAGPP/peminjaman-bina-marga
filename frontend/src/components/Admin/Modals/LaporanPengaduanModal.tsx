@@ -305,7 +305,6 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[800px] max-h-[92vh] bg-white rounded-2xl shadow-2xl flex flex-col border border-gray-200 overflow-hidden">
-        {/* Top Modal Bar */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#071d63] text-white shrink-0">
           <div className="flex items-center gap-2.5">
             <svg className="w-5 h-5 text-[#fed000]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -322,7 +321,6 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
           </button>
         </div>
 
-        {/* Letterhead Preview */}
         <div className="flex-1 overflow-y-auto p-6 sm:p-10 bg-gray-50/50">
           {downloadError && (
             <div className="mb-4 max-w-[680px] mx-auto p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-semibold flex items-center justify-between">
@@ -341,7 +339,6 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
             className="bg-white p-8 sm:p-12 rounded-xl border border-gray-200 shadow-sm max-w-[680px] mx-auto text-black font-serif"
             style={{ fontFamily: "'Times New Roman', Times, serif" }}
           >
-            {/* Kop Surat */}
             <table className="w-full border-collapse mb-2">
               <tbody>
                 <tr>
@@ -372,15 +369,12 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
               </tbody>
             </table>
 
-            {/* Garis Ganda Kop Surat Resmi */}
             <div className="border-t-[3px] border-b border-black h-1 my-3"></div>
 
-            {/* Judul Dokumen */}
             <h2 className="text-center text-[13pt] font-bold underline tracking-wider mt-4 mb-5">
               LAPORAN PENGADUAN
             </h2>
 
-            {/* Tabel Identitas Pegawai */}
             <table className="w-full border-collapse border border-gray-400 mb-5 text-[10.5pt]">
               <tbody>
                 <tr>
@@ -428,7 +422,6 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
               </tbody>
             </table>
 
-            {/* Isi Keluhan */}
             <div className="mb-6">
               <p className="font-bold text-[10.5pt] mb-1.5">Isi Pengaduan / Keluhan:</p>
               <div className="border border-gray-400 p-3.5 rounded-xs text-[10.5pt] leading-relaxed text-justify min-h-[90px] whitespace-pre-wrap bg-white">
@@ -436,7 +429,6 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
               </div>
             </div>
 
-            {/* Tanda Tangan */}
             <div className="flex justify-end mt-8 text-[10.5pt] leading-snug">
               <div className="text-right w-64">
                 <p>Surabaya, {today}</p>
@@ -448,7 +440,6 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
           </div>
         </div>
 
-        {/* Footer Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-white border-t border-gray-200 shrink-0">
           <p className="text-xs text-gray-500">
             *Format dokumen resmi Pemerintah Provinsi Jawa Timur - DPU Bina Marga.

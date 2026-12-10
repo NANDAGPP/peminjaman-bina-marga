@@ -1,19 +1,13 @@
 <?php
 /**
- * ============================================================
- * Koneksi Database — PDO PostgreSQL
- * ============================================================
- * Konfigurasi koneksi ke PostgreSQL menggunakan PDO.
- * Semua query menggunakan prepared statements.
+ * Koneksi database PDO (MySQL / PostgreSQL).
  */
 
-// Tanggal pengajuan dan validasi "tidak boleh di masa lalu" mengikuti waktu kantor,
-// bukan zona waktu bawaan server (UTC di Vercel).
+// Tanggal pengajuan dan validasi "tidak boleh di masa lalu" mengikuti waktu kantor.
 date_default_timezone_set(getenv('APP_TIMEZONE') ?: 'Asia/Jakarta');
 
 // --- KONFIGURASI DATABASE FLEKSIBEL (Mendukung Lokal & Hosting) ---
-// POSTGRES_URL diisi otomatis oleh integrasi database di Vercel.
-$databaseUrl = getenv('DATABASE_URL') ?: (getenv('POSTGRES_URL') ?: '');
+$databaseUrl = getenv('DATABASE_URL') ?: '';
 $db_options  = '';
 
 if (!empty($databaseUrl)) {

@@ -1,11 +1,6 @@
 <?php
 /**
- * ============================================================
- * Penyimpanan Sesi di Database (Cross-Platform & Serverless Ready)
- * ============================================================
- * Mendukung PostgreSQL (Neon / Supabase / Heroku) dan MySQL (XAMPP / cPanel).
- * Memiliki fitur self-healing schema (auto-create table sessions bila belum ada)
- * dan toleran terhadap gangguan jaringan (graceful fallback).
+ * Handler penyimpanan sesi PHP ke database PDO.
  */
 
 class DatabaseSessionHandler implements SessionHandlerInterface

@@ -49,17 +49,13 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      {/* Background Soft Glow Circles */}
       <div className="absolute w-72 h-72 rounded-full bg-[#fed000]/15 blur-3xl -top-10 -left-10 pointer-events-none animate-pulse" />
       <div className="absolute w-80 h-80 rounded-full bg-[#071d63]/10 blur-3xl -bottom-10 -right-10 pointer-events-none animate-pulse" />
 
-      {/* Main Logo & Blinking / Breathing Pulse Animation */}
       <div className="relative flex flex-col items-center">
-        {/* Animated Ripple Pulse Rings */}
         <div className="absolute -inset-4 rounded-full bg-[#fed000]/30 animate-ping opacity-75 duration-1000" />
         <div className="absolute -inset-2 rounded-full bg-[#071d63]/10 animate-pulse duration-700" />
 
-        {/* Logo Container with Smooth Breathing Scale & Glow */}
         <div className="relative w-44 sm:w-52 h-20 sm:h-24 rounded-3xl bg-white px-5 py-3 shadow-xl border border-gray-100 flex items-center justify-center animate-pulse">
           <img
             src="/images/sipina_logo_cropped.png"
@@ -68,7 +64,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           />
         </div>
 
-        {/* Brand Text */}
         <div className="mt-6 text-center">
           <h2 className="text-base sm:text-lg font-black tracking-wider text-[#071d63] uppercase">
             SIPINA
@@ -78,7 +73,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           </p>
         </div>
 
-        {/* High-tech Indeterminate Progress Bar */}
         <div className="w-48 sm:w-56 h-1.5 bg-gray-100 rounded-full overflow-hidden mt-6 shadow-inner relative">
           <div className="absolute top-0 bottom-0 bg-gradient-to-r from-[#071d63] via-[#fed000] to-[#071d63] w-1/2 rounded-full animate-[shimmer_1.4s_infinite_linear]" 
                style={{
@@ -87,7 +81,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           />
         </div>
 
-        {/* Subtle Status Text */}
         <div className="flex items-center gap-1.5 mt-3 text-[11px] font-semibold text-gray-600">
           <span className="w-1.5 h-1.5 rounded-full bg-[#fed000] animate-ping" />
           <span>Memuat Sistem SIPINA...</span>

@@ -21,7 +21,6 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
     >
       <div className="relative w-full max-w-[560px] bg-[#071d63] rounded-[32px] shadow-2xl p-8 sm:p-10 flex flex-col items-center text-center">
-        {/* Illustration */}
         <div className="w-full max-w-[340px] h-48 flex items-center justify-center mb-6 overflow-hidden">
           <img
             src="/images/ilustrasi_logout.png"
@@ -30,12 +29,10 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
           />
         </div>
 
-        {/* Message */}
         <h3 className="text-base sm:text-xl font-bold text-white mb-8 tracking-wide">
           Anda akan keluar dari akun. Lanjutkan?
         </h3>
 
-        {/* Action Buttons: White Batal + Red Keluar */}
         <div className="flex items-center justify-center gap-6 w-full max-w-sm">
           <button
             type="button"

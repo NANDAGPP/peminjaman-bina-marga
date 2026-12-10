@@ -12,7 +12,6 @@ export const PengajuanTerkirim: React.FC<PengajuanTerkirimProps> = ({
   return (
     <main className="w-full min-h-screen bg-white flex flex-col items-center justify-center p-6 sm:p-10">
       <div className="w-full max-w-3xl flex flex-col items-center text-center">
-        {/* Celebration Illustration */}
         <div className="w-full max-w-[420px] mb-8">
           <img
             src="/images/pengajuan.png"
@@ -21,7 +20,6 @@ export const PengajuanTerkirim: React.FC<PengajuanTerkirimProps> = ({
           />
         </div>
 
-        {/* Heading with subtle divider line */}
         <div className="relative w-full flex items-center justify-center mb-3">
           <div className="absolute inset-0 flex items-center" aria-hidden="true">
             <div className="w-full border-t border-gray-300" />
@@ -31,12 +29,10 @@ export const PengajuanTerkirim: React.FC<PengajuanTerkirimProps> = ({
           </h1>
         </div>
 
-        {/* Subtitle */}
         <p className="text-gray-600 text-sm sm:text-base font-normal max-w-lg mb-10">
           Data peminjaman telah tersimpan dan sedang dalam proses verifikasi.
         </p>
 
-        {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 w-full max-w-md">
           <button
             type="button"

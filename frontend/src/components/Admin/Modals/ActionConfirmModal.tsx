@@ -33,7 +33,6 @@ export const ActionConfirmModal: React.FC<ActionConfirmModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[500px] bg-white rounded-[28px] shadow-2xl p-6 sm:p-8 flex flex-col items-center text-center">
-        {/* Top Graphic / Icon */}
         {icon ? (
           <div className="mb-3 flex items-center justify-center">{icon}</div>
         ) : type === "hapus" ? (
@@ -66,7 +65,6 @@ export const ActionConfirmModal: React.FC<ActionConfirmModalProps> = ({
           {message || defaultMessage}
         </p>
 
-        {/* Action Buttons: Red Batal + Navy Konfirmasi */}
         <div className="flex items-center justify-center gap-5 w-full max-w-sm">
           <button
             type="button"

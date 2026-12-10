@@ -57,7 +57,6 @@ const CalendarCard: React.FC<CalendarCardProps> = ({
 
   return (
     <div className="bg-white rounded-3xl border border-gray-200/80 shadow-lg p-5 sm:p-6 flex flex-col">
-      {/* Header: Prev, Month/Year, Next */}
       <div className="flex items-center justify-between">
         <button
           type="button"
@@ -87,10 +86,8 @@ const CalendarCard: React.FC<CalendarCardProps> = ({
         </button>
       </div>
 
-      {/* Separator */}
       <div className="w-full border-b border-[#071d63] my-3.5" />
 
-      {/* Day Header Badges */}
       <div className="grid grid-cols-7 gap-1 text-center mb-3">
         {DAYS_OF_WEEK.map((day) => (
           <span
@@ -102,7 +99,6 @@ const CalendarCard: React.FC<CalendarCardProps> = ({
         ))}
       </div>
 
-      {/* Dates Grid */}
       <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold">
         {leadingDays.map((d) => (
           <span key={`${idPrefix}-prev-${d}`} className="p-1.5 text-gray-300">
@@ -178,18 +174,15 @@ export const BookingFormPanel: React.FC<BookingFormPanelProps> = ({
 
   return (
     <div className="w-full max-w-[780px] mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-gray-100 animate-in fade-in duration-200">
-      {/* Centered Main Title */}
       <h2 className="text-2xl sm:text-[32px] font-black text-[#071d63] text-center tracking-tight mb-3 [font-family:'Poppins',sans-serif]">
         Tentukan Tanggal dan Waktu Peminjaman
       </h2>
 
-      {/* Split Line */}
       <div className="w-full h-1.5 rounded-full overflow-hidden flex mb-8 sm:mb-10">
         <div className="w-[18%] bg-[#fed000]" />
         <div className="w-[82%] bg-[#071d63]" />
       </div>
 
-      {/* Dual Calendar Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-8">
         <div className="flex flex-col">
           <h3 className="text-xl sm:text-2xl font-black text-[#071d63] text-center mb-4 [font-family:'Poppins',sans-serif]">
@@ -220,7 +213,6 @@ export const BookingFormPanel: React.FC<BookingFormPanelProps> = ({
         </div>
       </div>
 
-      {/* Waktu Mulai Section with Diamond Divider Line */}
       <div className="flex items-center gap-3 mb-4">
         <span className="font-black text-xl sm:text-2xl text-[#071d63] whitespace-nowrap [font-family:'Poppins',sans-serif]">
           Waktu Mulai
@@ -229,7 +221,6 @@ export const BookingFormPanel: React.FC<BookingFormPanelProps> = ({
         <div className="flex-1 h-[2px] bg-black" />
       </div>
 
-      {/* Yellow Select Pill */}
       <div className="relative mb-12 sm:mb-14 w-full sm:w-[380px]">
         <button
           type="button"
@@ -271,7 +262,6 @@ export const BookingFormPanel: React.FC<BookingFormPanelProps> = ({
         )}
       </div>
 
-      {/* Action Buttons: Red Batal & Navy Ajukan Peminjaman */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 pt-2">
         <button
           type="button"

@@ -21,11 +21,6 @@ export default defineConfig({
         target: 'http://localhost/ProjectBinaMarga',
         changeOrigin: true,
         secure: false,
-      },
-      '/printpengaduan.php': {
-        target: 'http://localhost/ProjectBinaMarga',
-        changeOrigin: true,
-        secure: false,
       }
     }
   }

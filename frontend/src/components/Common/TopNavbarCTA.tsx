@@ -8,7 +8,6 @@ export const TopNavbarCTA: React.FC<TopNavbarCTAProps> = ({ className = "" }) =>
   return (
     <header className={`w-full max-w-[1060px] mx-auto px-4 ${className}`}>
       <div className="w-full rounded-full bg-[#071d63] text-white px-6 sm:px-10 py-3 sm:py-3.5 flex flex-wrap items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.12)] gap-4 select-none">
-        {/* Contact Info Items Separated by Dividers */}
         <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-[13px] font-normal text-white/95">
           <a
             href="mailto:sipina@jatimprov.go.id"
@@ -40,11 +39,9 @@ export const TopNavbarCTA: React.FC<TopNavbarCTAProps> = ({ className = "" }) =>
           </a>
         </div>
 
-        {/* Social Media Icons on the Right */}
         <div className="flex items-center gap-3 sm:gap-5">
           <span className="text-white/40 select-none hidden sm:inline">|</span>
 
-          {/* X / Twitter */}
           <a
             href="https://x.com/sipina_jatim"
             target="_blank"
@@ -62,7 +59,6 @@ export const TopNavbarCTA: React.FC<TopNavbarCTAProps> = ({ className = "" }) =>
             />
           </a>
 
-          {/* Instagram */}
           <a
             href="https://www.instagram.com/sipina_jatim"
             target="_blank"
@@ -80,7 +76,6 @@ export const TopNavbarCTA: React.FC<TopNavbarCTAProps> = ({ className = "" }) =>
             />
           </a>
 
-          {/* YouTube */}
           <a
             href="https://youtube.com/@sipina_jatim"
             target="_blank"
@@ -98,7 +93,6 @@ export const TopNavbarCTA: React.FC<TopNavbarCTAProps> = ({ className = "" }) =>
             />
           </a>
 
-          {/* Facebook */}
           <a
             href="https://www.facebook.com/sipina.jatim"
             target="_blank"

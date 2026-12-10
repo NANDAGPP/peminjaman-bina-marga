@@ -138,9 +138,7 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
           </p>
         )}
 
-        {/* Top 4 Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 mb-4">
-          {/* Metric Total Pengguna */}
           <div className="h-[120px] sm:h-[125px] rounded-[22px] p-3.5 sm:p-4 bg-gradient-to-br from-[#f5c638] via-[#eebf34] to-[#dfab22] relative overflow-hidden text-white shadow-[0_6px_16px_rgba(190,144,36,0.15)] flex flex-col justify-between select-none">
             <div>
               <div className="mb-1">
@@ -155,7 +153,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
               </span>
             </div>
 
-            {/* Large Number & Visual Indicator */}
             <div className="flex items-center mt-auto w-full relative">
               <span className="text-3xl sm:text-4xl font-black text-white leading-none shrink-0 mr-2 drop-shadow-xs">
                 <AnimatedCounter value={counts.totalUser} duration={1000} delay={50} />
@@ -170,7 +167,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
             </div>
           </div>
 
-          {/* Metric Total Mobil */}
           <div className="h-[120px] sm:h-[125px] rounded-[22px] p-3.5 sm:p-4 bg-[#dde3ea] relative overflow-hidden text-[#071d63] shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-gray-200/60 flex flex-col justify-between select-none">
             <div>
               <div className="mb-1">
@@ -185,7 +181,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
               </span>
             </div>
 
-            {/* Large Number & Visual Indicator */}
             <div className="flex items-center mt-auto w-full relative">
               <span className="text-3xl sm:text-4xl font-black text-[#1e293b] leading-none shrink-0 mr-2 drop-shadow-xs">
                 <AnimatedCounter value={counts.totalMobil} duration={1100} delay={100} />
@@ -200,7 +195,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
             </div>
           </div>
 
-          {/* Metric Total Motor */}
           <div className="h-[120px] sm:h-[125px] rounded-[22px] p-3.5 sm:p-4 bg-[#dde3ea] relative overflow-hidden text-[#071d63] shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-gray-200/60 flex flex-col justify-between select-none">
             <div>
               <div className="mb-1">
@@ -215,7 +209,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
               </span>
             </div>
 
-            {/* Large Number & Visual Indicator */}
             <div className="flex items-center mt-auto w-full relative">
               <span className="text-3xl sm:text-4xl font-black text-[#1e293b] leading-none shrink-0 mr-2 drop-shadow-xs">
                 <AnimatedCounter value={counts.totalMotor} duration={1200} delay={150} />
@@ -230,7 +223,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
             </div>
           </div>
 
-          {/* Metric Total Ruangan */}
           <div className="h-[120px] sm:h-[125px] rounded-[22px] p-3.5 sm:p-4 bg-[#dde3ea] relative overflow-hidden text-[#071d63] shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-gray-200/60 flex flex-col justify-between select-none">
             <div>
               <div className="mb-1">
@@ -245,7 +237,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
               </span>
             </div>
 
-            {/* Bottom Row */}
             <div className="flex items-center mt-auto w-full relative">
               <span className="text-3xl sm:text-4xl font-black text-[#1e293b] leading-none shrink-0 mr-2 drop-shadow-xs">
                 <AnimatedCounter value={counts.totalRuangan} duration={1300} delay={200} />
@@ -261,7 +252,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
           </div>
         </div>
 
-        {/* Section: Aset dengan Status Tersedia */}
         <div className="w-full bg-white rounded-[22px] border border-gray-200/80 shadow-xs p-4 sm:p-5 mb-4">
           <div className="text-xs sm:text-sm font-extrabold text-[#071d63] tracking-wide mb-2">
             Aset dengan Status Tersedia
@@ -272,7 +262,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
           </div>
 
           <div className="space-y-4">
-            {/* Baris 1: Kendaraan Mobil */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5 w-36 sm:w-44 shrink-0">
                 <img
@@ -299,7 +288,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
               </span>
             </div>
 
-            {/* Baris 2: Kendaraan Motor */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5 w-36 sm:w-44 shrink-0">
                 <img
@@ -326,7 +314,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
               </span>
             </div>
 
-            {/* Baris 3: Ruangan */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5 w-36 sm:w-44 shrink-0">
                 <img
@@ -355,9 +342,7 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
           </div>
         </div>
 
-        {/* Bottom Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Card Kiri: Aset dalam Proses Perbaikan */}
           <div className="w-full bg-white rounded-[22px] border border-gray-200/80 shadow-xs p-4 sm:p-5">
             <div className="text-xs sm:text-sm font-extrabold text-[#071d63] tracking-wide mb-2">
               Aset dalam Proses Perbaikan
@@ -368,7 +353,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
             </div>
 
             <div className="space-y-3.5">
-              {/* Baris 1: Kendaraan Mobil */}
               <div className="flex flex-col">
                 <div className="flex items-center justify-between pb-1">
                   <div className="flex items-center gap-2.5">
@@ -390,7 +374,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
                 </div>
               </div>
 
-              {/* Baris 2: Kendaraan Motor */}
               <div className="flex flex-col">
                 <div className="flex items-center justify-between pb-1">
                   <div className="flex items-center gap-2.5">
@@ -412,7 +395,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
                 </div>
               </div>
 
-              {/* Baris 3: Ruangan */}
               <div className="flex flex-col">
                 <div className="flex items-center justify-between pb-1">
                   <div className="flex items-center gap-2.5">
@@ -436,7 +418,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
             </div>
           </div>
 
-          {/* Card Kanan: Aset dalam Status Peminjaman */}
           <div className="w-full bg-white rounded-[22px] border border-gray-200/80 shadow-xs p-4 sm:p-5">
             <div className="text-xs sm:text-sm font-extrabold text-[#071d63] tracking-wide mb-2">
               Aset dalam Status Peminjaman
@@ -447,7 +428,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
             </div>
 
             <div className="space-y-3.5">
-              {/* Baris 1: Kendaraan Mobil */}
               <div className="flex flex-col">
                 <div className="flex items-center justify-between pb-1">
                   <div className="flex items-center gap-2.5">
@@ -469,7 +449,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
                 </div>
               </div>
 
-              {/* Baris 2: Kendaraan Motor */}
               <div className="flex flex-col">
                 <div className="flex items-center justify-between pb-1">
                   <div className="flex items-center gap-2.5">
@@ -491,7 +470,6 @@ export const DashboardAdmin: React.FC<DashboardAdminProps> = ({
                 </div>
               </div>
 
-              {/* Baris 3: Ruangan */}
               <div className="flex flex-col">
                 <div className="flex items-center justify-between pb-1">
                   <div className="flex items-center gap-2.5">
