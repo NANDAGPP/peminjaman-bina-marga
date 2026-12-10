@@ -278,7 +278,7 @@ export const Pengaduan: React.FC<PengaduanProps> = ({ onNavigate, currentUser })
       </main>
 
       <footer className="w-full py-4 text-center text-xs text-gray-400 select-none">
-        SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
+        SIPINA &copy; {new Date().getFullYear()} - Sistem Pinjaman Aset
       </footer>
 
       <PengaduanBerhasilModal

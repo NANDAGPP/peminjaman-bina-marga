@@ -265,20 +265,128 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
     printWindow.document.close();
   };
 
+  const generateClientWordDoc = () => {
+    const cleanName = (item.nama || "Pegawai").replace(/[^a-zA-Z0-9_-]/g, "_");
+    const fileTitle = `Laporan_Pengaduan_${cleanName}.doc`;
+
+    const docContent = `<!DOCTYPE html>
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+  <meta charset='utf-8'>
+  <title>Laporan Pengaduan - ${escapeHtml(item.nama)}</title>
+  <!--[if gte mso 9]>
+  <xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    @page Section1 {
+      size: 595.3pt 841.9pt; /* A4 */
+      margin: 1.0in 1.0in 1.0in 1.0in;
+      mso-header-margin: 35.4pt;
+      mso-footer-margin: 35.4pt;
+      mso-paper-source: 0;
+    }
+    div.Section1 { page: Section1; }
+    body { font-family: 'Times New Roman', Times, serif; font-size: 11pt; color: #000; line-height: 1.35; margin: 0; }
+    table { border-collapse: collapse; width: 100%; }
+    td { font-family: 'Times New Roman', Times, serif; font-size: 10.5pt; vertical-align: top; }
+    .kop-text { text-align: center; }
+    .kop-prov { font-size: 12pt; margin: 0; text-align: center; }
+    .kop-dinas { font-size: 16pt; font-weight: bold; margin: 2px 0; text-align: center; }
+    .kop-sub { font-size: 9.5pt; margin: 0; text-align: center; color: #222; }
+    .kop-line { border-bottom: 2px solid #000; margin: 8px 0 16px 0; }
+    .doc-title { text-align: center; font-size: 13pt; font-weight: bold; text-decoration: underline; margin: 14px 0; }
+    .info-table td { border: 1px solid #777; padding: 6px 10px; font-size: 10.5pt; }
+    .info-table td.label { font-weight: bold; background-color: #f5f5f5; width: 32%; }
+    .box-keluhan { border: 1px solid #777; padding: 10px 12px; font-size: 10.5pt; line-height: 1.5; min-height: 90px; }
+  </style>
+</head>
+<body>
+<div class="Section1">
+  <div class="kop-text">
+    <p class="kop-prov">PEMERINTAH PROVINSI JAWA TIMUR</p>
+    <p class="kop-dinas">DINAS PEKERJAAN UMUM BINA MARGA</p>
+    <p class="kop-sub">Jalan Gayung Kebonsari Nomor 167, Gayungsari, Gayungan, Surabaya, Jawa Timur 60235</p>
+    <p class="kop-sub">Telepon (031) 8280919, Laman binamarga.jatimprov.go.id, Pos-el binamarga@jatimprov.go.id</p>
+  </div>
+  <div class="kop-line"></div>
+
+  <div class="doc-title">LAPORAN PENGADUAN</div>
+
+  <table class="info-table">
+    <tr>
+      <td class="label">Nama Pegawai</td>
+      <td>${escapeHtml(item.nama)}</td>
+    </tr>
+    <tr>
+      <td class="label">NIP</td>
+      <td>${escapeHtml(item.nip || "-")}</td>
+    </tr>
+    <tr>
+      <td class="label">Tanggal Pengaduan</td>
+      <td>${escapeHtml(formattedDate)}</td>
+    </tr>
+    <tr>
+      <td class="label">Status Tindak Lanjut</td>
+      <td><strong>${escapeHtml(item.status)}</strong></td>
+    </tr>
+  </table>
+
+  <p style="margin: 14px 0 6px 0; font-weight: bold; font-size: 11pt;">Isi Pengaduan / Keluhan:</p>
+  <div class="box-keluhan">${escapeHtml(item.keluhan || "Tidak ada rincian keluhan.")}</div>
+
+  <table style="width: 100%; margin-top: 30px; border: none;">
+    <tr>
+      <td style="width: 55%; border: none;"></td>
+      <td style="width: 45%; text-align: right; border: none; font-size: 10.5pt;">
+        <p style="margin: 0;">Surabaya, ${escapeHtml(today)}</p>
+        <p style="margin: 2px 0 0 0;">Admin Pengelola Layanan SIPINA</p>
+        <br><br><br>
+        <p style="margin: 0; font-weight: bold; text-decoration: underline;">(________________________)</p>
+      </td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>`;
+
+    const blob = new Blob(["\ufeff", docContent], {
+      type: "application/msword;charset=utf-8",
+    });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileTitle;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  };
+
   const handleDownloadDocx = async () => {
     setIsDownloading(true);
     setDownloadError("");
+    const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
     try {
-      const response = await fetch(`/api/printpengaduan.php?id=${item.id}`, {
+      const response = await fetch(`${baseUrl}/api/printpengaduan.php?id=${item.id}`, {
         credentials: "include",
       });
 
       if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || `Gagal mengunduh berkas (Kode ${response.status})`);
+        throw new Error(`Server status ${response.status}`);
       }
 
       const blob = await response.blob();
+      if (!blob || blob.size < 50) {
+        throw new Error("Berkas kosong.");
+      }
+
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -289,13 +397,11 @@ export const LaporanPengaduanModal: React.FC<LaporanPengaduanModalProps> = ({
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Gagal mengunduh file Microsoft Word.";
-      console.error("Download Word error:", err);
-      // Fallback direct window open if fetch has issues
+      console.warn("Server docx download failed, falling back to client-side Word document:", err);
       try {
-        window.open(`/api/printpengaduan.php?id=${item.id}`, "_blank");
-      } catch {
-        setDownloadError(msg);
+        generateClientWordDoc();
+      } catch (fallbackErr) {
+        setDownloadError("Gagal mengunduh dokumen Microsoft Word.");
       }
     } finally {
       setIsDownloading(false);

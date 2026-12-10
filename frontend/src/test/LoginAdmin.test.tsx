@@ -67,7 +67,7 @@ describe("LoginAdmin Component", () => {
       target: { value: "adminpass123" },
     });
     fireEvent.change(screen.getByPlaceholderText("Masukkan kode protokol rahasia"), {
-      target: { value: "BINAMARGA_ADMIN_2026" },
+      target: { value: "KODE_RAHASIA_UJI" },
     });
 
     fireEvent.click(screen.getByRole("button", { name: "DAFTAR SEBAGAI ADMIN" }));
@@ -77,7 +77,7 @@ describe("LoginAdmin Component", () => {
         username: "admin_logistik",
         nip: "198501012010011001",
         password: "adminpass123",
-        secret_key: "BINAMARGA_ADMIN_2026",
+        secret_key: "KODE_RAHASIA_UJI",
       });
       expect(
         screen.getByText("Pendaftaran Administrator berhasil. Silakan masuk.")

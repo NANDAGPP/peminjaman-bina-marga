@@ -1,5 +1,5 @@
 -- ============================================================
--- Database: binamarga (PostgreSQL Version)
+-- Database: sipina (PostgreSQL Version)
 -- DPU Bina Marga Jawa Timur System Database
 -- Migrated from MySQL to PostgreSQL
 -- ============================================================
@@ -25,7 +25,9 @@ CREATE TABLE admin (
     nip VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     foto VARCHAR(255) DEFAULT 'default.png',
-    role VARCHAR(50) NOT NULL DEFAULT 'admin'
+    role VARCHAR(50) NOT NULL DEFAULT 'admin',
+    CONSTRAINT uk_admin_username UNIQUE (username),
+    CONSTRAINT chk_admin_role CHECK (role IN ('admin', 'super_admin'))
 );
 
 -- Seed default admin (Username: admin, Password: admin123)
@@ -44,7 +46,8 @@ CREATE TABLE "user" (
     nip VARCHAR(50) NOT NULL UNIQUE,
     no_hp VARCHAR(20) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    foto VARCHAR(255) DEFAULT 'default.png'
+    foto VARCHAR(255) DEFAULT 'default.png',
+    CONSTRAINT uk_user_username UNIQUE (username)
 );
 
 -- --------------------------------------------------------
@@ -98,12 +101,14 @@ CREATE TABLE peminjaman (
     tanggal_selesai DATE NOT NULL,
     jam_mulai VARCHAR(20) NOT NULL,
     status_pengajuan VARCHAR(50) DEFAULT 'Diproses' CHECK (status_pengajuan IN ('Diproses', 'Disetujui', 'Ditolak', 'Dikembalikan', 'Dibatalkan')),
-    alasan_penolakan TEXT DEFAULT NULL
+    alasan_penolakan TEXT DEFAULT NULL,
+    CONSTRAINT chk_peminjaman_tanggal CHECK (tanggal_selesai >= tanggal_mulai),
+    CONSTRAINT fk_peminjaman_id_user FOREIGN KEY (id_user) REFERENCES "user" (id_user) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 -- Index for faster lookups on active bookings
-CREATE INDEX idx_peminjaman_aset ON peminjaman (jenis_aset, id_aset, status_pengajuan);
-CREATE INDEX idx_peminjaman_user ON peminjaman (id_user);
+CREATE INDEX idx_peminjaman_user_status ON peminjaman (id_user, status_pengajuan);
+CREATE INDEX idx_peminjaman_aset_tanggal ON peminjaman (jenis_aset, id_aset, status_pengajuan, tanggal_mulai, tanggal_selesai);
 
 -- --------------------------------------------------------
 -- Table structure for table "pengaduan"
@@ -115,8 +120,12 @@ CREATE TABLE pengaduan (
     nip VARCHAR(50) NOT NULL,
     keluhan TEXT NOT NULL,
     status VARCHAR(50) DEFAULT 'Belum',
-    tanggal DATE NOT NULL
+    tanggal DATE NOT NULL,
+    CONSTRAINT chk_pengaduan_status CHECK (status IN ('Belum', 'Diproses', 'Disetujui', 'Ditolak', 'Selesai', 'Ditanggapi')),
+    CONSTRAINT fk_pengaduan_id_user FOREIGN KEY (id_user) REFERENCES "user" (id_user) ON DELETE RESTRICT ON UPDATE CASCADE
 );
+
+CREATE INDEX idx_pengaduan_user_id ON pengaduan (id_user);
 
 -- --------------------------------------------------------
 -- Table for login attempt rate limiting

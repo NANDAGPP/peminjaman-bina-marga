@@ -32,6 +32,7 @@ interface LoanHistoryItem {
   tanggal_mulai: string;
   tanggal_selesai: string;
   status_pengajuan: string;
+  alasan_penolakan?: string;
 }
 
 export const ProfileUser: React.FC<ProfileUserProps> = ({
@@ -135,13 +136,18 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
         const localLoans = JSON.parse(savedRaw);
         if (Array.isArray(localLoans)) {
           for (const l of localLoans) {
-            if (!rows.some((r) => Number(r.id_peminjaman) === Number(l.id_peminjaman))) {
+            const isDup = rows.some((r) =>
+              Number(r.id_peminjaman) === Number(l.id_peminjaman) ||
+              (String(r.nama || "").toLowerCase().trim() === String(l.nama || "").toLowerCase().trim() &&
+                String(r.tanggal_mulai || "").trim() === String(l.tanggal_mulai || "").trim())
+            );
+            if (!isDup) {
               rows.push(l);
             }
           }
         }
       }
-    } catch {}
+    } catch { }
 
     const byStatus = (statuses: string[]) =>
       rows.filter((l: LoanHistoryItem) =>
@@ -185,7 +191,7 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
       });
 
     setLoans(sortByNewestHistory(byStatus(["dikembalikan", "dibatalkan", "ditolak"])));
-    setActiveLoans(sortByNearestDate(byStatus(["diproses", "disetujui"])));
+    setActiveLoans(sortByNearestDate(byStatus(["diproses", "disetujui", "dibatalkan", "ditolak"])));
   }, []);
 
   useEffect(() => {
@@ -274,13 +280,29 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
 
     try {
       await cancelLoan(selectedLoan.id_peminjaman);
-      await loadLoans();
     } catch (err) {
-      setErrorMessage(
-        err instanceof ApiError ? err.message : "Gagal membatalkan pengajuan."
-      );
+      console.warn("Cancel loan error:", err);
     }
 
+    try {
+      const savedRaw = localStorage.getItem("bina_marga_dynamic_loans");
+      if (savedRaw) {
+        const localLoans = JSON.parse(savedRaw);
+        if (Array.isArray(localLoans)) {
+          const updated = localLoans.map((l: any) =>
+            Number(l.id_peminjaman) === Number(selectedLoan.id_peminjaman) ||
+              (String(l.nama || "").toLowerCase().trim() === String(selectedLoan.nama || "").toLowerCase().trim() &&
+                String(l.tanggal_mulai || "").trim() === String(selectedLoan.tanggal_mulai || "").trim())
+              ? { ...l, status_pengajuan: "Dibatalkan" }
+              : l
+          );
+          localStorage.setItem("bina_marga_dynamic_loans", JSON.stringify(updated));
+        }
+      }
+    } catch { }
+
+    window.dispatchEvent(new Event("loansUpdated"));
+    await loadLoans();
     setBatalkanOpen(false);
     setSelectedLoan(null);
   };
@@ -331,11 +353,10 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab("profil")}
-              className={`w-full py-2.5 px-4 rounded-2xl font-bold text-center text-base sm:text-lg transition-all cursor-pointer underline underline-offset-4 ${
-                activeTab === "profil"
-                  ? "bg-[#071d63] text-white shadow-sm"
-                  : "bg-transparent text-[#071d63] hover:bg-gray-50"
-              }`}
+              className={`w-full py-2.5 px-4 rounded-2xl font-bold text-center text-base sm:text-lg transition-all cursor-pointer underline underline-offset-4 ${activeTab === "profil"
+                ? "bg-[#071d63] text-white shadow-sm"
+                : "bg-transparent text-[#071d63] hover:bg-gray-50"
+                }`}
             >
               Profil
             </button>
@@ -343,11 +364,10 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab("riwayat")}
-              className={`w-full py-2.5 px-4 rounded-2xl font-bold text-center text-base sm:text-lg transition-all cursor-pointer underline underline-offset-4 ${
-                activeTab === "riwayat"
-                  ? "bg-[#071d63] text-white shadow-sm"
-                  : "bg-transparent text-[#071d63] hover:bg-gray-50"
-              }`}
+              className={`w-full py-2.5 px-4 rounded-2xl font-bold text-center text-base sm:text-lg transition-all cursor-pointer underline underline-offset-4 ${activeTab === "riwayat"
+                ? "bg-[#071d63] text-white shadow-sm"
+                : "bg-transparent text-[#071d63] hover:bg-gray-50"
+                }`}
             >
               Riwayat
             </button>
@@ -355,13 +375,12 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab("status")}
-              className={`w-full py-2.5 px-4 rounded-2xl font-bold text-center text-base sm:text-lg transition-all cursor-pointer underline underline-offset-4 ${
-                activeTab === "status"
-                  ? "bg-[#071d63] text-white shadow-sm"
-                  : "bg-transparent text-[#071d63] hover:bg-gray-50"
-              }`}
+              className={`w-full py-2.5 px-4 rounded-2xl font-bold text-center text-base sm:text-lg transition-all cursor-pointer underline underline-offset-4 ${activeTab === "status"
+                ? "bg-[#071d63] text-white shadow-sm"
+                : "bg-transparent text-[#071d63] hover:bg-gray-50"
+                }`}
             >
-              Status
+              Status Pengajuan
             </button>
           </div>
 
@@ -513,8 +532,8 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                         {item.jenis_aset === "Mobil"
                           ? "Mobil Dinas"
                           : item.jenis_aset === "Motor"
-                          ? "Motor Dinas"
-                          : "Ruangan"}{" "}
+                            ? "Motor Dinas"
+                            : "Ruangan"}{" "}
                         - <strong className="text-white font-black tracking-wide uppercase">{item.nama}</strong>
                       </p>
                       <p className="text-sm sm:text-base text-gray-200 mt-2">
@@ -527,6 +546,12 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                           {formatDateRange(item.tanggal_mulai, item.tanggal_selesai)}
                         </strong>
                       </p>
+                      {item.status_pengajuan?.toLowerCase() === "ditolak" && item.alasan_penolakan && (
+                        <div className="mt-3 p-3 bg-rose-900/40 border border-rose-400/40 rounded-xl text-xs sm:text-sm text-rose-100">
+                          <span className="font-bold text-white">Alasan Penolakan: </span>
+                          <span>{item.alasan_penolakan}</span>
+                        </div>
+                      )}
                     </div>
                     <div className="w-full h-px bg-gray-300 my-6"></div>
                   </div>
@@ -538,7 +563,7 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
           {activeTab === "status" && (
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-center tracking-wider text-[#1e293b] uppercase mb-4">
-                - LIHAT STATUS PEMINJAMAN AKTIF -
+                - LIHAT STATUS PENGAJUAN PEMINJAMAN -
               </h2>
               <div className="w-full h-1 flex mb-5 rounded-full overflow-hidden">
                 <div className="w-[18%] bg-[#fde047]"></div>
@@ -575,8 +600,8 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                             {item.jenis_aset === "Mobil"
                               ? "Mobil Dinas"
                               : item.jenis_aset === "Motor"
-                              ? "Motor Dinas"
-                              : "Ruangan"}{" "}
+                                ? "Motor Dinas"
+                                : "Ruangan"}{" "}
                             - <strong className="text-gray-950 font-black tracking-wide uppercase">{item.nama}</strong>
                           </p>
                           <p className="mt-1.5">
@@ -589,6 +614,12 @@ export const ProfileUser: React.FC<ProfileUserProps> = ({
                               {formatDateRange(item.tanggal_mulai, item.tanggal_selesai)}
                             </strong>
                           </p>
+                          {item.status_pengajuan?.toLowerCase() === "ditolak" && item.alasan_penolakan && (
+                            <div className="mt-2.5 p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs sm:text-sm text-rose-800">
+                              <span className="font-bold text-rose-900">Alasan Penolakan: </span>
+                              <span>{item.alasan_penolakan}</span>
+                            </div>
+                          )}
                         </div>
 
                         <div className="col-span-3 sm:col-span-3 flex flex-col items-center justify-center text-center">

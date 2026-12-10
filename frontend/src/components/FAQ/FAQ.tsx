@@ -15,9 +15,9 @@ interface FAQProps {
 const faqData: FAQItem[] = [
   {
     id: 1,
-    question: "Apa itu sistem peminjaman infrastruktur ini ?",
+    question: "Apa itu sistem pinjaman aset ini ?",
     answer:
-      "Sistem ini merupakan platform digital yang digunakan untuk mengelola peminjaman fasilitas infrastruktur operasional kedinasan (kendaraan roda empat, kendaraan roda dua, dan ruangan) secara terintegrasi, transparan, dan akuntabel.",
+      "Sistem ini merupakan platform digital yang digunakan untuk mengelola peminjaman aset dinas (kendaraan roda empat, kendaraan roda dua, dan ruangan) secara terintegrasi, transparan, dan akuntabel.",
   },
   {
     id: 2,
@@ -121,7 +121,7 @@ export const FAQ: React.FC<FAQProps> = ({ onNavigate, currentUser }) => {
       </main>
 
       <footer className="w-full py-4 text-center text-xs text-gray-400 select-none">
-        SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
+        SIPINA &copy; {new Date().getFullYear()} - Sistem Pinjaman Aset
       </footer>
     </div>
   );

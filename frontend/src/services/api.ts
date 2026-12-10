@@ -211,10 +211,10 @@ export function createLoan(data: {
   });
 }
 
-export function updateLoanStatus(idPeminjaman: number, status: string, alasan = "") {
+export function updateLoanStatus(idPeminjaman: number, status: string, alasan = "", nama = "") {
   return request<{ message: string }>("/api/peminjaman.php?action=update_status", {
     method: "POST",
-    body: { id_peminjaman: idPeminjaman, status, alasan },
+    body: { id_peminjaman: idPeminjaman, status, alasan, nama },
   });
 }
 

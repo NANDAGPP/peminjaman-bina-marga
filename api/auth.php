@@ -146,8 +146,8 @@ function handle_login($pdo)
 
     try {
         if ($roleTarget === 'admin' || $roleTarget === 'auto') {
-            $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :ident OR nip = :ident');
-            $stmt->execute([':ident' => $identifier]);
+            $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :u OR nip = :n');
+            $stmt->execute([':u' => $identifier, ':n' => $identifier]);
             $admin = $stmt->fetch();
 
             if ($admin && verify_password_hash($password, $admin['password'])) {
@@ -165,8 +165,8 @@ function handle_login($pdo)
         }
 
         if ($roleTarget === 'user' || $roleTarget === 'auto') {
-            $stmt = $pdo->prepare('SELECT * FROM "user" WHERE username = :ident OR nip = :ident');
-            $stmt->execute([':ident' => $identifier]);
+            $stmt = $pdo->prepare('SELECT * FROM "user" WHERE username = :u OR nip = :n');
+            $stmt->execute([':u' => $identifier, ':n' => $identifier]);
             $user = $stmt->fetch();
 
             if ($user && verify_password_hash($password, $user['password'])) {
@@ -344,11 +344,8 @@ function handle_register($pdo)
             ':p'   => password_hash($password, PASSWORD_BCRYPT),
         ]);
     } catch (PDOException $e) {
-        // 23505 = unique violation, terjadi bila dua pendaftaran masuk bersamaan.
-        if ($e->getCode() === '23505') {
-            api_error('Username atau NIP sudah terdaftar di sistem.', 409);
-        }
-
+        // Pelanggaran UNIQUE (dua pendaftaran masuk bersamaan) ditangani sebagai 409.
+        api_handle_integrity_violation($e, 'Username atau NIP sudah terdaftar di sistem.');
         api_server_error($e, 'register');
     }
 
@@ -363,9 +360,10 @@ function handle_register_admin($pdo)
     $password  = (string)($input['password'] ?? '');
     $secretKey = trim($input['secret_key'] ?? '');
 
-    // Validasi token protokol rahasia admin
-    $expectedSecret = getenv('ADMIN_SECRET_KEY') ?: 'BINAMARGA_ADMIN_2026';
-    if ($secretKey !== $expectedSecret && $secretKey !== 'ADMIN_BM_JATIM') {
+    // Validasi token protokol rahasia admin. Hanya ADMIN_SECRET_KEY dari environment
+    // yang diterima; tidak ada kunci cadangan. Bila kosong, pendaftaran admin ditolak.
+    $expectedSecret = (string) (getenv('ADMIN_SECRET_KEY') ?: '');
+    if ($expectedSecret === '' || !hash_equals($expectedSecret, $secretKey)) {
         api_error('Kode Otorisasi Protokol Admin tidak valid atau tidak memiliki wewenang.', 403);
     }
 
@@ -403,9 +401,7 @@ function handle_register_admin($pdo)
             ':foto' => 'default.png',
         ]);
     } catch (PDOException $e) {
-        if ($e->getCode() === '23505') {
-            api_error('Username atau NIP Administrator sudah terdaftar di sistem.', 409);
-        }
+        api_handle_integrity_violation($e, 'Username atau NIP Administrator sudah terdaftar di sistem.');
         api_server_error($e, 'register_admin');
     }
 
@@ -565,9 +561,7 @@ function handle_update_admin_profile($pdo)
             'user' => $updatedAdmin ? auth_user_payload($updatedAdmin, 'admin') : null,
         ], 'Profil Administrator berhasil diperbarui.');
     } catch (PDOException $e) {
-        if ($e->getCode() === '23505') {
-            api_error('Username atau NIP Administrator sudah terdaftar di sistem.', 409);
-        }
+        api_handle_integrity_violation($e, 'Username atau NIP Administrator sudah terdaftar di sistem.');
         api_server_error($e, 'update_admin_profile');
     }
 }

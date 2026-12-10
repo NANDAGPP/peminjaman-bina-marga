@@ -217,8 +217,14 @@ export const AdminPeminjaman: React.FC<AdminPeminjamanProps> = ({
           const localLoans = JSON.parse(savedRaw);
           if (Array.isArray(localLoans)) {
             for (const l of localLoans) {
-              if (!rawLoans.some((r: any) => Number(r.id_peminjaman) === Number(l.id_peminjaman))) {
-                rawLoans = [l, ...rawLoans];
+              const isDup = rawLoans.some(
+                (r: any) =>
+                  Number(r.id_peminjaman) === Number(l.id_peminjaman) ||
+                  (String(r.nama || "").toLowerCase().trim() === String(l.nama || "").toLowerCase().trim() &&
+                    String(r.tanggal_mulai || "").trim() === String(l.tanggal_mulai || "").trim())
+              );
+              if (!isDup) {
+                rawLoans.push(l);
               }
             }
           }

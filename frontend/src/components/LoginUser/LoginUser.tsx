@@ -159,7 +159,7 @@ export const LoginUser: React.FC<LoginUserProps> = ({
       </main>
 
       <footer className="w-full py-3 text-center text-[11px] text-gray-400 select-none">
-        SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
+        SIPINA &copy; {new Date().getFullYear()} - Sistem Pinjaman Aset
       </footer>
     </div>
   );

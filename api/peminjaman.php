@@ -212,17 +212,13 @@ function create_peminjaman($pdo, array $input)
     try {
         $pdo->beginTransaction();
 
-        $aset = find_asset($pdo, $jenisAset, $idAset, $namaAset);
+        // Kunci baris aset lebih dulu (SELECT ... FOR UPDATE). Aset wajib ada:
+        // bila tidak ditemukan, rollback dan 404 (tanpa fallback nama dari request).
+        $aset = find_asset($pdo, $jenisAset, $idAset);
 
         if (!$aset) {
-            $asetNama = $namaAset !== '' ? $namaAset : "Aset {$jenisAset} #{$idAset}";
-            $aset = [
-                'nama'   => $asetNama,
-                'plat'   => trim($input['plat'] ?? ($input['code'] ?? '-')),
-                'tipe'   => trim($input['tipe'] ?? 'Operasional'),
-                'kode'   => trim($input['kode'] ?? '-'),
-                'status' => 'Tersedia',
-            ];
+            $pdo->rollBack();
+            api_error('Aset yang dipilih tidak ditemukan.', 404);
         }
 
         if (isset($aset['status']) && strtolower($aset['status']) === 'maintenance') {
@@ -230,8 +226,8 @@ function create_peminjaman($pdo, array $input)
             api_error('Aset sedang dalam perbaikan (Maintenance) dan belum dapat dipinjam.', 409);
         }
 
-        // Pengecekan bentrok berada di dalam transaksi supaya dua pengajuan
-        // yang masuk bersamaan tidak sama-sama lolos.
+        // Pengecekan bentrok berada di dalam transaksi, setelah baris aset dikunci,
+        // supaya dua pengajuan yang masuk bersamaan tidak sama-sama lolos.
         $bentrok = $pdo->prepare(
             "SELECT COUNT(*) FROM peminjaman
              WHERE jenis_aset = :jenis
@@ -252,7 +248,7 @@ function create_peminjaman($pdo, array $input)
             api_error('Aset ini sudah memiliki jadwal peminjaman pada rentang tanggal tersebut.', 409);
         }
 
-        // Identitas dan detail aset diambil dari database, atau request jika fallback.
+        // Identitas dan detail aset disalin dari baris aset di database yang sudah dikunci.
         $insert = $pdo->prepare(
             "INSERT INTO peminjaman (
                 id_user, username, jenis_aset, id_aset,
@@ -316,8 +312,10 @@ function update_status($pdo, array $input)
     try {
         $pdo->beginTransaction();
 
+        // Kunci baris peminjaman. ID tidak ditemukan berarti 404 (tanpa fallback nama).
         $stmt = $pdo->prepare(
-            'SELECT jenis_aset, id_aset, status_pengajuan FROM peminjaman WHERE id_peminjaman = :id'
+            'SELECT id_peminjaman, jenis_aset, id_aset, status_pengajuan, tanggal_mulai, tanggal_selesai
+             FROM peminjaman WHERE id_peminjaman = :id FOR UPDATE'
         );
         $stmt->execute([':id' => $id]);
         $loan = $stmt->fetch();
@@ -327,9 +325,43 @@ function update_status($pdo, array $input)
             api_error('Data peminjaman tidak ditemukan.', 404);
         }
 
+        // Kunci juga baris aset terkait agar perubahan status aset konsisten.
+        find_asset($pdo, $loan['jenis_aset'], (int)$loan['id_aset']);
+
+        // Disetujui/Ditolak hanya dari Diproses; Dikembalikan hanya dari Disetujui.
+        if (($status === 'Disetujui' || $status === 'Ditolak') && $loan['status_pengajuan'] !== 'Diproses') {
+            $pdo->rollBack();
+            $kata = $status === 'Disetujui' ? 'disetujui' : 'ditolak';
+            api_error('Hanya peminjaman berstatus Diproses yang dapat ' . $kata . '.', 409);
+        }
+
         if ($status === 'Dikembalikan' && $loan['status_pengajuan'] !== 'Disetujui') {
             $pdo->rollBack();
             api_error('Hanya peminjaman berstatus Disetujui yang dapat dikembalikan.', 409);
+        }
+
+        // Saat menyetujui, periksa ulang bentrok terhadap pengajuan Disetujui lain.
+        if ($status === 'Disetujui') {
+            $bentrok = $pdo->prepare(
+                "SELECT COUNT(*) FROM peminjaman
+                 WHERE jenis_aset = :jenis
+                   AND id_aset = :id_aset
+                   AND status_pengajuan = 'Disetujui'
+                   AND id_peminjaman <> :id
+                   AND tanggal_mulai <= :tgl_selesai
+                   AND tanggal_selesai >= :tgl_mulai"
+            );
+            $bentrok->execute([
+                ':jenis'       => $loan['jenis_aset'],
+                ':id_aset'     => $loan['id_aset'],
+                ':id'          => $id,
+                ':tgl_selesai' => $loan['tanggal_selesai'],
+                ':tgl_mulai'   => $loan['tanggal_mulai'],
+            ]);
+            if ((int)$bentrok->fetchColumn() > 0) {
+                $pdo->rollBack();
+                api_error('Aset sudah disetujui untuk peminjaman lain pada rentang tanggal tersebut.', 409);
+            }
         }
 
         $update = $pdo->prepare(
@@ -374,11 +406,29 @@ function cancel_peminjaman($pdo, array $input)
         $pdo->beginTransaction();
 
         $stmt = $pdo->prepare(
-            'SELECT jenis_aset, id_aset, status_pengajuan FROM peminjaman
+            'SELECT id_peminjaman, jenis_aset, id_aset, status_pengajuan FROM peminjaman
              WHERE id_peminjaman = :id AND id_user = :uid'
         );
         $stmt->execute([':id' => $id, ':uid' => api_user_id()]);
         $loan = $stmt->fetch();
+
+        if (!$loan) {
+            $nama = trim($input['nama'] ?? ($input['namaAset'] ?? ''));
+            if ($nama !== '') {
+                $stmtFallback = $pdo->prepare(
+                    "SELECT id_peminjaman, jenis_aset, id_aset, status_pengajuan FROM peminjaman 
+                     WHERE id_user = :uid AND LOWER(TRIM(nama)) = LOWER(TRIM(:nama)) 
+                       AND status_pengajuan IN ('Diproses', 'Disetujui') 
+                     ORDER BY id_peminjaman DESC LIMIT 1"
+                );
+                $stmtFallback->execute([':uid' => api_user_id(), ':nama' => $nama]);
+                $loanFallback = $stmtFallback->fetch();
+                if ($loanFallback) {
+                    $loan = $loanFallback;
+                    $id = (int)$loanFallback['id_peminjaman'];
+                }
+            }
+        }
 
         if (!$loan) {
             $pdo->rollBack();
@@ -480,10 +530,27 @@ function delete_peminjaman($pdo, array $input)
         $pdo->beginTransaction();
 
         $stmt = $pdo->prepare(
-            'SELECT jenis_aset, id_aset, status_pengajuan FROM peminjaman WHERE id_peminjaman = :id'
+            'SELECT id_peminjaman, jenis_aset, id_aset, status_pengajuan FROM peminjaman WHERE id_peminjaman = :id'
         );
         $stmt->execute([':id' => $id]);
         $loan = $stmt->fetch();
+
+        if (!$loan) {
+            $nama = trim($input['nama'] ?? ($input['namaAset'] ?? ''));
+            if ($nama !== '') {
+                $stmtFallback = $pdo->prepare(
+                    "SELECT id_peminjaman, jenis_aset, id_aset, status_pengajuan FROM peminjaman 
+                     WHERE LOWER(TRIM(nama)) = LOWER(TRIM(:nama)) 
+                     ORDER BY id_peminjaman DESC LIMIT 1"
+                );
+                $stmtFallback->execute([':nama' => $nama]);
+                $loanFallback = $stmtFallback->fetch();
+                if ($loanFallback) {
+                    $loan = $loanFallback;
+                    $id = (int)$loanFallback['id_peminjaman'];
+                }
+            }
+        }
 
         if (!$loan) {
             $pdo->rollBack();
@@ -506,29 +573,35 @@ function delete_peminjaman($pdo, array $input)
     }
 }
 
-function find_asset($pdo, $jenisAset, $idAset, $namaAset = '')
+/**
+ * Kunci baris aset (SELECT ... FOR UPDATE) agar pengecekan bentrok dan perubahan
+ * status aset berjalan tanpa balapan. Harus dipanggil di dalam transaksi.
+ * Mengembalikan baris aset, atau null bila tidak ada. Tidak ada fallback berdasarkan nama.
+ */
+function find_asset($pdo, $jenisAset, $idAset)
 {
     if ($jenisAset === 'Ruangan') {
-        $stmt = $pdo->prepare('SELECT id, nama, kode, status FROM ruangan WHERE id = :id OR id_ruangan = :id_alt');
-        $stmt->execute([':id' => $idAset, ':id_alt' => $idAset]);
-        $row = $stmt->fetch();
-        if (!$row && $namaAset !== '') {
-            $stmt2 = $pdo->prepare('SELECT id, nama, kode, status FROM ruangan WHERE LOWER(TRIM(nama)) = LOWER(TRIM(:nama)) LIMIT 1');
-            $stmt2->execute([':nama' => $namaAset]);
-            $row = $stmt2->fetch();
+        // Petakan id_ruangan lama ke id lebih dulu, supaya penguncian mengenai satu baris
+        // dan jalur FOR UPDATE tidak memakai "id = ? OR id_ruangan = ?".
+        $resolve = $pdo->prepare('SELECT id FROM ruangan WHERE id = :id OR id_ruangan = :id_alt ORDER BY id LIMIT 1');
+        $resolve->execute([':id' => $idAset, ':id_alt' => $idAset]);
+        $roomId = $resolve->fetchColumn();
+        if ($roomId === false) {
+            return null;
         }
-    } else {
-        $stmt = $pdo->prepare('SELECT id_kendaraan, nama, plat, tipe, status FROM kendaraan WHERE id_kendaraan = :id');
-        $stmt->execute([':id' => $idAset]);
-        $row = $stmt->fetch();
-        if (!$row && $namaAset !== '') {
-            $stmt2 = $pdo->prepare('SELECT id_kendaraan, nama, plat, tipe, status FROM kendaraan WHERE LOWER(TRIM(nama)) = LOWER(TRIM(:nama)) LIMIT 1');
-            $stmt2->execute([':nama' => $namaAset]);
-            $row = $stmt2->fetch();
-        }
+
+        $stmt = $pdo->prepare('SELECT id, nama, kode, status FROM ruangan WHERE id = :id FOR UPDATE');
+        $stmt->execute([':id' => $roomId]);
+        return $stmt->fetch() ?: null;
     }
 
-    return $row;
+    // Mobil / Motor: kunci berdasarkan id_kendaraan dengan kategori yang cocok.
+    $stmt = $pdo->prepare(
+        'SELECT id_kendaraan, nama, plat, tipe, status FROM kendaraan
+         WHERE id_kendaraan = :id AND kategori = :kat FOR UPDATE'
+    );
+    $stmt->execute([':id' => $idAset, ':kat' => $jenisAset]);
+    return $stmt->fetch() ?: null;
 }
 
 function set_asset_status($pdo, $jenisAset, $idAset, $status)

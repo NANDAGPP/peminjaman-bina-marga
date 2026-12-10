@@ -3,6 +3,9 @@
  * Auth Guard: proteksi sesi, CSRF token, rate limiting, dan sanitasi.
  */
 
+// Pastikan file koneksi dan pembaca .env sudah aktif
+require_once __DIR__ . '/koneksi.php';
+
 // Konfigurasi ketat PHP Session Engine sebelum session_start
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
@@ -12,7 +15,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
     // Pakai SESSION_SAMESITE=None bila frontend dan API berada di domain berbeda.
     // Browser hanya menerima None bila cookie juga Secure (HTTPS).
-    $sameSite = getenv('SESSION_SAMESITE') ?: 'Lax';
+    $sameSite = app_env('SESSION_SAMESITE', 'Lax');
     $isHttps  = (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 

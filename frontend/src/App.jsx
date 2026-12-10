@@ -296,8 +296,9 @@ export default function App() {
       status_pengajuan: "Diproses",
     };
 
+    let isSuccess = false;
     try {
-      await createLoan({
+      const res = await createLoan({
         jenis_aset: jenisAset,
         id_aset: idAset,
         nama: bookingData.asset.name,
@@ -308,22 +309,28 @@ export default function App() {
         tanggal_selesai: bookingData.endDate,
         jam_mulai: bookingData.time.trim(),
       });
+      isSuccess = true;
+      if (res && res.id_peminjaman) {
+        newLoanRecord.id_peminjaman = res.id_peminjaman;
+      }
     } catch (err) {
       console.warn("Backend loan creation warning, saving to local dynamic loans:", err);
+      // Fallback simpan ke riwayat lokal hanya jika backend gagal
+      try {
+        const existingLoansRaw = localStorage.getItem("bina_marga_dynamic_loans");
+        const existingLoans = existingLoansRaw ? JSON.parse(existingLoansRaw) : [];
+        localStorage.setItem(
+          "bina_marga_dynamic_loans",
+          JSON.stringify([newLoanRecord, ...existingLoans])
+        );
+      } catch (e) {
+        console.warn("Failed to store dynamic loan:", e);
+      }
     }
 
-    // Selalu simpan ke riwayat lokal agar dapat langsung dilihat di status peminjaman
     try {
-      const existingLoansRaw = localStorage.getItem("bina_marga_dynamic_loans");
-      const existingLoans = existingLoansRaw ? JSON.parse(existingLoansRaw) : [];
-      localStorage.setItem(
-        "bina_marga_dynamic_loans",
-        JSON.stringify([newLoanRecord, ...existingLoans])
-      );
       window.dispatchEvent(new Event("loansUpdated"));
-    } catch (e) {
-      console.warn("Failed to store dynamic loan:", e);
-    }
+    } catch {}
 
     setNotice(null);
     setCurrentPage("pengajuan-terkirim");

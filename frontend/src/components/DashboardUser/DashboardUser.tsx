@@ -30,13 +30,13 @@ export const DashboardUser: React.FC<DashboardUserProps> = ({
         <div className="w-full rounded-3xl bg-linear-to-r from-[#071d63] to-[#0c2f9e] p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
           <div className="flex flex-col text-center md:text-left">
             <span className="text-xs uppercase tracking-widest text-[#fed000] font-bold mb-2">
-              Sistem Peminjaman Infrastruktur
+              Sistem Pinjaman Aset
             </span>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
               Selamat Datang, {user?.nama || user?.username || "Pegawai DPU Bina Marga"}
             </h1>
             <p className="text-sm sm:text-base text-gray-200 font-light max-w-xl">
-              Kelola pengajuan peminjaman mobil dinas, motor dinas, laptop, dan ruangan
+              Kelola pengajuan peminjaman mobil dinas, motor dinas, dan ruangan
               secara praktis, terdata, dan transparan.
             </p>
           </div>
@@ -56,7 +56,7 @@ export const DashboardUser: React.FC<DashboardUserProps> = ({
           {[
             {
               title: "Tentang Platform",
-              desc: "Informasi seputar sistem peminjaman infrastruktur.",
+              desc: "Informasi seputar sistem pinjaman aset.",
               page: "tentang" as const,
               color: "border-[#071d63]",
               icon: "🏢",
@@ -107,7 +107,7 @@ export const DashboardUser: React.FC<DashboardUserProps> = ({
       </main>
 
       <footer className="w-full py-4 text-center text-xs text-gray-400 select-none">
-        SIPINA &copy; {new Date().getFullYear()} - Sistem Peminjaman Sarana dan Prasarana
+        SIPINA &copy; {new Date().getFullYear()} - Sistem Pinjaman Aset
       </footer>
     </div>
   );

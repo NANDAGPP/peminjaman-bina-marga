@@ -86,9 +86,9 @@ Aplikasi web modern untuk tata kelola reservasi, peminjaman kendaraan dan ruanga
    ```
 
 3. **Setup Database**
-   * Buat database baru bernama `binamarga`.
+   * Buat database baru bernama `sipina`.
    * Impor skrip SQL sesuai database yang digunakan:
-     * MySQL: `binamarga.sql`
+     * MySQL: `sipina.sql` (atau `binamarga.sql`)
      * PostgreSQL: `binamarga_postgresql.sql`
    * Sesuaikan kredensial koneksi di file `.env` (salin dari `.env.example`).
 

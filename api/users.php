@@ -141,6 +141,7 @@ function create_user($pdo, array $input)
 
         api_success(['id' => api_last_insert_id($pdo, 'user_id_user_seq')], 'Pegawai berhasil ditambahkan.');
     } catch (PDOException $e) {
+        api_handle_integrity_violation($e, 'NIP atau Username sudah terdaftar.');
         api_server_error($e, 'users.create');
     }
 }
@@ -194,6 +195,7 @@ function update_user($pdo, array $input)
 
         api_success([], 'Data pegawai berhasil diperbarui.');
     } catch (PDOException $e) {
+        api_handle_integrity_violation($e, 'NIP atau Username sudah digunakan oleh pengguna lain.');
         api_server_error($e, 'users.update');
     }
 }
@@ -207,11 +209,38 @@ function delete_user($pdo, array $input)
     }
 
     try {
-        $stmt = $pdo->prepare('DELETE FROM "user" WHERE id_user = :id');
-        $stmt->execute([':id' => $id]);
+        $pdo->beginTransaction();
 
+        // Ambil NIP pegawai untuk mencabut akun admin yang terkait.
+        $lookup = $pdo->prepare('SELECT nip FROM "user" WHERE id_user = :id');
+        $lookup->execute([':id' => $id]);
+        $user = $lookup->fetch();
+
+        if (!$user) {
+            $pdo->rollBack();
+            api_error('Data pegawai tidak ditemukan.', 404);
+        }
+
+        // Cabut akun admin dengan NIP sama, kecuali Super Admin utama (id_admin = 1).
+        $delAdmin = $pdo->prepare('DELETE FROM admin WHERE nip = :nip AND id_admin <> 1');
+        $delAdmin->execute([':nip' => $user['nip']]);
+
+        // Hapus pegawai. Bila FK RESTRICT menolak karena ada riwayat, seluruh
+        // transaksi dibatalkan sehingga akun admin pun tidak jadi dicabut.
+        $delUser = $pdo->prepare('DELETE FROM "user" WHERE id_user = :id');
+        $delUser->execute([':id' => $id]);
+
+        $pdo->commit();
         api_success([], 'Data pegawai berhasil dihapus.');
     } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        api_handle_integrity_violation(
+            $e,
+            null,
+            'Pegawai masih memiliki riwayat peminjaman atau pengaduan sehingga tidak dapat dihapus.'
+        );
         api_server_error($e, 'users.delete');
     }
 }

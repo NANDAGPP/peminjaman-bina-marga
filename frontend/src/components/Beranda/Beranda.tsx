@@ -331,7 +331,7 @@ export const Beranda: React.FC<BerandaProps> = ({
               />
               <div className="flex flex-col text-white font-bold leading-tight tracking-tight uppercase">
                 <span className="text-sm font-black text-white">SIPINA</span>
-                <span className="text-[10px] text-gray-300">SISTEM PEMINJAMAN SARANA & PRASARANA</span>
+                <span className="text-[10px] text-gray-300">SISTEM PINJAMAN ASET</span>
               </div>
             </div>
 
@@ -419,10 +419,10 @@ export const Beranda: React.FC<BerandaProps> = ({
 
           <div className="md:col-span-2 flex flex-row md:flex-col justify-start md:justify-center items-center md:items-end gap-3.5 pt-2">
             {[
-              { name: "X", icon: x, url: "https://x.com/sipina_jatim" },
-              { name: "Instagram", icon: instagram, url: "https://www.instagram.com/sipina_jatim" },
-              { name: "YouTube", icon: youTube, url: "https://youtube.com/@sipina_jatim" },
-              { name: "Facebook", icon: facebook, url: "https://www.facebook.com/sipina.jatim" },
+              { name: "X", icon: "/images/x-29.png", url: "https://x.com/sipina_jatim" },
+              { name: "Instagram", icon: "/images/instagram.png", url: "https://www.instagram.com/sipina_jatim" },
+              { name: "YouTube", icon: "/images/youtube.png", url: "https://youtube.com/@sipina_jatim" },
+              { name: "Facebook", icon: "/images/facebook.png", url: "https://www.facebook.com/sipina.jatim" },
             ].map((item) => (
               <a
                 key={item.name}
@@ -446,7 +446,7 @@ export const Beranda: React.FC<BerandaProps> = ({
         <div className="w-full max-w-[1050px] mx-auto text-center text-[11px] text-gray-300 font-light">
           Copyright &copy; {new Date().getFullYear()} |{" "}
           <span className="underline underline-offset-2">
-            SIPINA - Sistem Peminjaman Sarana dan Prasarana
+            SIPINA - Sistem Pinjaman Aset
           </span>
           . All rights reserved
         </div>

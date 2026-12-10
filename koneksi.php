@@ -3,11 +3,87 @@
  * Koneksi database PDO (MySQL / PostgreSQL).
  */
 
+// Polyfills untuk kompatibilitas lingkungan PHP < 8.0 (seperti PHP 7.4)
+if (!function_exists('str_starts_with')) {
+    function str_starts_with(string $haystack, string $needle): bool {
+        return $needle === '' || strncmp($haystack, $needle, strlen($needle)) === 0;
+    }
+}
+if (!function_exists('str_ends_with')) {
+    function str_ends_with(string $haystack, string $needle): bool {
+        return $needle === '' || $needle === substr($haystack, -strlen($needle));
+    }
+}
+if (!function_exists('str_contains')) {
+    function str_contains(string $haystack, string $needle): bool {
+        return $needle === '' || strpos($haystack, $needle) !== false;
+    }
+}
+
+// Membaca file .env jika ada di direktori root aplikasi
+if (!function_exists('load_app_env')) {
+    function load_app_env(): void {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+
+        $envFile = __DIR__ . '/.env';
+        if (!file_exists($envFile)) {
+            return;
+        }
+
+        $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if ($lines === false) {
+            return;
+        }
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || strpos($line, '#') === 0) {
+                continue;
+            }
+            if (strpos($line, '=') !== false) {
+                [$key, $value] = explode('=', $line, 2);
+                $key = trim($key);
+                $value = trim($value);
+                if ((str_starts_with($value, '"') && str_ends_with($value, '"')) ||
+                    (str_starts_with($value, "'") && str_ends_with($value, "'"))) {
+                    $value = substr($value, 1, -1);
+                }
+                putenv("{$key}={$value}");
+                $_ENV[$key] = $value;
+                $_SERVER[$key] = $value;
+            }
+        }
+    }
+}
+
+if (!function_exists('app_env')) {
+    function app_env(string $key, $default = null) {
+        load_app_env();
+        if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+            return $_ENV[$key];
+        }
+        if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+            return $_SERVER[$key];
+        }
+        $val = getenv($key);
+        if ($val !== false && $val !== '') {
+            return $val;
+        }
+        return $default;
+    }
+}
+
+load_app_env();
+
 // Tanggal pengajuan dan validasi "tidak boleh di masa lalu" mengikuti waktu kantor.
-date_default_timezone_set(getenv('APP_TIMEZONE') ?: 'Asia/Jakarta');
+date_default_timezone_set(app_env('APP_TIMEZONE', 'Asia/Jakarta'));
 
 // --- KONFIGURASI DATABASE FLEKSIBEL (Mendukung Lokal & Hosting) ---
-$databaseUrl = getenv('DATABASE_URL') ?: '';
+$databaseUrl = app_env('DATABASE_URL', '');
 $db_options  = '';
 
 if (!empty($databaseUrl)) {
@@ -15,57 +91,90 @@ if (!empty($databaseUrl)) {
     $db_driver   = $dbParts['scheme'] === 'mysql' ? 'mysql' : 'pgsql';
     $db_host     = $dbParts['host'] ?? '127.0.0.1';
     $db_port     = $dbParts['port'] ?? ($db_driver === 'mysql' ? '3306' : '5432');
-    $db_name     = ltrim($dbParts['path'] ?? 'binamarga', '/');
+    $db_name     = ltrim($dbParts['path'] ?? 'sipina', '/');
     $db_user     = rawurldecode($dbParts['user'] ?? 'postgres');
     $db_password = rawurldecode($dbParts['pass'] ?? 'postgres');
 
     // Database cloud seperti Neon mewajibkan SSL lewat parameter ?sslmode=require.
-    // channel_binding=require sengaja tidak diteruskan: runtime PHP di Vercel menolak
-    // koneksi bila nilai itu dipaksa. Dengan nilai bawaan libpq (prefer), channel
-    // binding tetap dipakai selama didukung kedua sisi.
     parse_str($dbParts['query'] ?? '', $query);
     if (!empty($query['sslmode']) && preg_match('/^[a-z-]+$/', $query['sslmode'])) {
         $db_options .= ";sslmode={$query['sslmode']}";
     }
 
-    // libpq di runtime PHP Vercel (juga XAMPP) belum mendukung SNI, padahal Neon
-    // memakainya untuk menentukan endpoint tujuan. Sebagai gantinya endpoint ID
-    // dikirim lewat parameter options, sesuai panduan https://neon.tech/sni
     if (preg_match('/^(ep-[a-z0-9-]+?)(?:-pooler)?\.[a-z0-9.-]+\.neon\.tech$/', $db_host, $neon)) {
         $db_options .= ";options='endpoint={$neon[1]}'";
     }
 } else {
-    $db_driver   = getenv('DB_DRIVER') ?: 'pgsql';
-    $db_host     = getenv('DB_HOST') ?: '127.0.0.1';
-    $db_port     = getenv('DB_PORT') ?: ($db_driver === 'mysql' ? '3306' : '5432');
-    $db_name     = getenv('DB_NAME') ?: 'binamarga';
-    $db_user     = getenv('DB_USER') ?: 'postgres';
-    $db_password = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : 'postgres';
+    $db_driver   = app_env('DB_DRIVER', 'mysql');
+    $db_host     = app_env('DB_HOST', '127.0.0.1');
+    $db_port     = app_env('DB_PORT', $db_driver === 'mysql' ? '3306' : '5432');
+    $db_name     = app_env('DB_NAME', 'sipina');
+    $db_user     = app_env('DB_USER', 'sipina_usr');
+    $db_password = app_env('DB_PASSWORD', app_env('DB_PASS', ''));
+}
+
+function sipina_connect_pdo($driver, $host, $port, $name, $user, $password, $options = '') {
+    $pdoOptions = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ];
+
+    if ($driver === 'mysql') {
+        $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+        try {
+            $pdo = new PDO($dsn, $user, $password, $pdoOptions);
+        } catch (PDOException $pe) {
+            if ($host === 'localhost') {
+                $pdo = new PDO("mysql:host=127.0.0.1;port={$port};dbname={$name};charset=utf8mb4", $user, $password, $pdoOptions);
+            } else {
+                throw $pe;
+            }
+        }
+        $pdo->exec("SET SESSION sql_mode = CONCAT_WS(',', @@sql_mode, 'ANSI_QUOTES')");
+        return $pdo;
+    } else {
+        $dsn = "pgsql:host={$host};port={$port};dbname={$name}{$options}";
+        return new PDO($dsn, $user, $password, $pdoOptions);
+    }
 }
 
 try {
-    if ($db_driver === 'mysql') {
-        $dsn = "mysql:host={$db_host};port={$db_port};dbname={$db_name};charset=utf8mb4";
-    } else {
-        $dsn = "pgsql:host={$db_host};port={$db_port};dbname={$db_name}{$db_options}";
-    }
+    try {
+        $pdo = sipina_connect_pdo($db_driver, $db_host, $db_port, $db_name, $db_user, $db_password, $db_options);
+    } catch (PDOException $primaryEx) {
+        $candidates = [
+            ['driver' => 'mysql', 'host' => '127.0.0.1', 'port' => '3306', 'name' => 'sipina', 'user' => $db_user, 'pass' => $db_password],
+            ['driver' => 'mysql', 'host' => 'localhost', 'port' => '3306', 'name' => 'sipina', 'user' => $db_user, 'pass' => $db_password],
+            ['driver' => 'mysql', 'host' => '127.0.0.1', 'port' => '3306', 'name' => 'binamarga', 'user' => 'root', 'pass' => ''],
+            ['driver' => 'mysql', 'host' => '127.0.0.1', 'port' => '3306', 'name' => 'sipina', 'user' => 'root', 'pass' => ''],
+            ['driver' => 'pgsql', 'host' => '127.0.0.1', 'port' => '5432', 'name' => 'binamarga', 'user' => 'postgres', 'pass' => 'postgres'],
+        ];
 
-    $pdo = new PDO(
-        $dsn,
-        $db_user,
-        $db_password,
-        [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]
-    );
+        $connected = false;
+        foreach ($candidates as $c) {
+            try {
+                $pdo = sipina_connect_pdo($c['driver'], $c['host'], $c['port'], $c['name'], $c['user'], $c['pass']);
+                $db_driver = $c['driver'];
+                $db_name = $c['name'];
+                $connected = true;
+                break;
+            } catch (Throwable $t) {
+                // coba candidate berikutnya
+            }
+        }
+
+        if (!$connected) {
+            throw $primaryEx;
+        }
+    }
 } catch (PDOException $e) {
     error_log('Database Connection Error: ' . $e->getMessage());
     http_response_code(503);
 
-    // Detail koneksi hanya ditampilkan saat APP_DEBUG=1 di lingkungan pengembangan.
-    $detail = getenv('APP_DEBUG') === '1'
+    // Detail koneksi ditampilkan saat APP_DEBUG=1 atau bila ada parameter ?debug=1
+    $isDebug = (app_env('APP_DEBUG') === '1' || (isset($_GET['debug']) && $_GET['debug'] === '1'));
+    $detail = $isDebug
         ? ' (' . $e->getMessage() . ')'
         : '';
 

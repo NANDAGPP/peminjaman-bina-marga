@@ -116,7 +116,7 @@ export const DetailAset: React.FC<DetailAsetProps> = ({
                 SIPINA
               </span>
               <span className="text-[11px] text-[#071d63] font-extrabold tracking-wider uppercase leading-tight">
-                SISTEM PEMINJAMAN SARANA & PRASARANA
+                SISTEM PINJAMAN ASET
               </span>
             </div>
           </div>

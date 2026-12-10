@@ -208,6 +208,8 @@ if (ob_get_length()) {
     ob_end_clean();
 }
 
+header_remove('Content-Type');
+header("Access-Control-Expose-Headers: Content-Disposition");
 header("Content-Description: File Transfer");
 header("Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document");
 header("Content-Disposition: attachment; filename=\"$fileName\"");
