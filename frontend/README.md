@@ -1,16 +1,12 @@
-# React + Vite
+# SIPINA frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React and TypeScript client for SIPINA, built with Vite and Tailwind CSS. See the [main README](../README.md) for an overview and setup instructions.
 
-Currently, two official plugins are available:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server on port 5173 |
+| `npm run build` | Create a production build in `dist/` |
+| `npm test` | Run the test suite once |
+| `npm run lint` | Run Oxlint |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Set `VITE_API_BASE_URL` when the API runs on a different domain. Leave it empty when both share one origin.

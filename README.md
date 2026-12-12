@@ -1,148 +1,136 @@
-# Sistem Peminjaman Aset & Pengaduan Kendala
-### Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur
+# SIPINA
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/Vitest-100%25%20Passed%20(19%20suites%20--%20116%20tests)-4CAF50?style=flat&logo=vitest&logoColor=white)](https://vitest.dev/)
+SIPINA (*Sistem Informasi Peminjaman Kendaraan dan Ruangan*) is a web application for booking official vehicles and meeting rooms and for reporting facility problems. The team listed [below](#team) developed it for the East Java Provincial Public Works and Highways Agency (*Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur*), Indonesia.
 
-Aplikasi web modern untuk tata kelola reservasi, peminjaman kendaraan dan ruangan dinas, serta pelaporan pengaduan kendala fasilitas di lingkungan **Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur**.
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 3
+- **Backend:** PHP 8.2+, PDO, PHPWord
+- **Database:** MySQL/MariaDB or PostgreSQL
+- **Interface language:** Indonesian
 
----
+![SIPINA homepage](docs/images/homepage.png)
 
-## 📌 Fitur Utama
+## Features
 
-### 1. Portal Pegawai (User)
-* **Katalog Aset Dinas**: Informasi spesifikasi kendaraan dinas (Mobil, Motor) dan fasilitas ruangan rapat/aula secara terstruktur.
-* **Peminjaman Terjadwal (Booking Calendar)**:
-  * Pemilihan jadwal peminjaman interaktif.
-  * Validasi cerdas: tanggal yang telah lewat otomatis dinonaktifkan untuk mencegah kesalahan input.
-* **Form Pengaduan Kendala Aset**:
-  * Pengisian otomatis (*auto-fill*) identitas pelapor berdasarkan sesi akun (Nama & NIP).
-  * Notifikasi modal konfirmasi pengaduan berhasil dengan fitur penutupan otomatis (*auto-close*).
-* **Profil & Personalisasi Akun**:
-  * Pilihan karakter avatar profil (Pria, Wanita, Default).
-  * Pembaruan kontak (Nomor Telepon) dan kata sandi.
-  * Riwayat peminjaman terurut kronologis dengan modal konfirmasi pembatalan peminjaman dan pengembalian aset dinas.
+| Role | Capabilities |
+| --- | --- |
+| Employee | Browse cars, motorcycles, and rooms. Submit, cancel, and return bookings. File complaints. Update contact details, password, and avatar. |
+| Admin | Approve or reject bookings, with a required reason for rejection. Manage assets and employee accounts. Review complaints and export them as Word documents or print them to PDF. View a summary of asset status and recent bookings. |
+| Super admin | All admin capabilities, plus granting and revoking admin access. |
 
-### 2. Portal Administrasi (Admin & Super Admin)
-* **Dashboard Monitoring**: Visualisasi statistik aset aktif, kendaraan operasional, ketersediaan ruangan, dan peminjaman yang sedang berjalan.
-* **Persetujuan Peminjaman Aset**: Verifikasi pengajuan peminjaman (Setujui / Tolak disertai alasan penolakan).
-* **Kelola Aset (Mobil, Motor, Ruangan)**: Tambah, edit data spesifikasi, hapus aset, dan perbarui status operasional (*Tersedia, Dipinjam, Perawatan*).
-* **Manajemen Pengguna & Multi-Role**:
-  * **Super Admin**: Memiliki hak istimewa untuk mengangkat pegawai menjadi admin (`+ Jadikan Admin`) atau mencabut hak admin (`Cabut Admin`).
-  * **Admin**: Mengelola operasional harian aset tanpa hak mengubah wewenang role akun lain.
-  * Proteksi akun Super Admin utama dengan badge khusus dan pencegahan penghapusan akun mandiri.
-* **Cetak Laporan Pengaduan Resmi**:
-  * Tampilan dokumen terstandarisasi dengan **Kop Surat Pemerintah Provinsi Jawa Timur**.
-  * Opsi ekspor/cetak langsung ke **PDF** maupun unduh berkas **Microsoft Word (.docx)**.
+## Booking workflow
 
----
+```mermaid
+stateDiagram-v2
+    state "Pending (Diproses)" as pending
+    state "Approved (Disetujui)" as approved
+    state "Rejected (Ditolak)" as rejected
+    state "Returned (Dikembalikan)" as returned
+    state "Cancelled (Dibatalkan)" as cancelled
+    [*] --> pending
+    pending --> approved
+    pending --> rejected
+    pending --> cancelled
+    approved --> returned
+    approved --> cancelled
+```
 
-## 🛠️ Tech Stack & Arsitektur
+When an employee submits a booking, the API opens a transaction, locks the asset row with `SELECT ... FOR UPDATE`, and checks for overlapping dates before it saves the request. It checks again when an admin approves the booking. Conflicting requests receive HTTP 409.
 
-* **Frontend**:
-  * React 18
-  * Vite (HMR & Fast Bundler)
-  * TypeScript & JSX
-  * Tailwind CSS (Palet warna resmi: Navy `#071d63`, Kuning Emas `#fed000`, Merah `#ff0000`)
-* **Backend**:
-  * PHP 8.x (Native PHP / Apache / Nginx / PHP Built-in Server)
-  * PHPWord (`phpoffice/phpword`) untuk pembuatan dokumen `.docx`
-  * PDO Database Driver
-* **Database**:
-  * PostgreSQL (Supabase / Neon / PostgreSQL Server)
-  * MySQL / MariaDB (Kompatibel untuk pengembangan lokal / XAMPP)
-* **Keamanan**:
-  * Proteksi CSRF Token pada seluruh endpoint mutasi data (`POST`, `PUT`, `DELETE`).
-  * Penanganan otomatis kedaluwarsa token (HTTP 419 retry & auto-refresh token).
-  * Hash password aman menggunakan `password_hash()` BCRYPT.
-* **Testing & Quality Assurance**:
-  * Vitest + React Testing Library (116 tes unit & integrasi terverifikasi lulus di 19 test suites).
-  * Oxlint untuk validasi kode bersih.
+## Architecture
 
----
+```mermaid
+flowchart LR
+    browser([Browser]) --> react["React frontend"]
+    react -->|"JSON, session cookie, CSRF token"| api["PHP API"]
+    api -->|PDO| db[("MySQL/MariaDB<br/>or PostgreSQL")]
+    api -->|PHPWord| docx["Complaint report (.docx)"]
+```
 
-## 🚀 Panduan Instalasi Lokal
+### Security measures
 
-### Prasyarat
-* Node.js (versi 18 ke atas) & npm
-* PHP 8.0+
-* Composer
-* Web Server lokal (XAMPP / Laragon / PHP built-in server) atau koneksi PostgreSQL
+- The API stores passwords as bcrypt hashes and uses prepared statements for user input.
+- Requests that change data require a CSRF token.
+- The API checks roles on the server and limits employees to their own bookings and complaints.
+- Session cookies are HTTP-only, and sessions expire after two hours of inactivity.
+- The login endpoint blocks an IP address after eight failed attempts within 15 minutes.
 
-### Langkah-langkah:
+## Running locally
 
-1. **Clone Repository**
+Requirements: PHP 8.2 or later with the PDO, GD, and Zip extensions, Composer, Apache, MySQL/MariaDB or PostgreSQL, and Node.js 22.12+ or 24.
+
+The Vite development server forwards API requests to `http://localhost/ProjectBinaMarga`, so clone the repository into a folder with that name inside your web root (`htdocs` in XAMPP).
+
+1. Clone the repository and install the PHP dependencies.
+
    ```bash
-   git clone https://github.com/NANDAGPP/peminjaman-bina-marga.git
-   cd peminjaman-bina-marga
-   ```
-
-2. **Instal Dependensi Backend**
-   ```bash
+   git clone https://github.com/NANDAGPP/peminjaman-bina-marga.git ProjectBinaMarga
+   cd ProjectBinaMarga
    composer install
+   cp .env.example .env
    ```
 
-3. **Setup Database**
-   * Buat database baru bernama `sipina`.
-   * Impor skrip SQL sesuai database yang digunakan:
-     * MySQL: `sipina.sql` (atau `binamarga.sql`)
-     * PostgreSQL: `binamarga_postgresql.sql`
-   * Sesuaikan kredensial koneksi di file `.env` (salin dari `.env.example`).
+2. Create a database named `sipina`. Import `sipina.sql` for MySQL/MariaDB or `binamarga_postgresql.sql` for PostgreSQL.
 
-4. **Instal Dependensi & Jalankan Frontend**
+3. Set the connection values in `.env`. The template uses PostgreSQL. For MySQL/MariaDB, set `DB_DRIVER=mysql` and `DB_PORT=3306`.
+
+4. Start Apache and the database, then run the frontend.
+
    ```bash
    cd frontend
    npm install
-   npm run dev
-   ```
-   Aplikasi frontend akan aktif di `http://localhost:5173`.
-
-5. **Menjalankan Pengujian (Unit & Integration Tests)**
-   ```bash
-   cd frontend
-   npm test -- --run
+   npm run dev    # http://localhost:5173
    ```
 
----
+The SQL files create a super admin account for local use (`admin` / `admin123`).
 
-## 📂 Struktur Direktori
+Before deploying, change that password and configure the web server to deny access to `.env` and `.sql` files.
 
-```plaintext
-Peminjaman-Bina-Marga-main/
-├── api/                     # Backend API (Auth, Aset, Peminjaman, Pengaduan, Users)
-├── frontend/                # Sumber kode frontend React + Vite
-│   ├── public/              # Aset statis dan favicon
-│   ├── src/
-│   │   ├── components/      # Komponen UI (Admin, User, Peminjaman, Pengaduan, Profile)
-│   │   ├── services/        # Service API client & penanganan CSRF
-│   │   └── test/            # Unit & integration test suites (19 test suites)
-│   └── package.json
-├── images/                  # Aset grafis, ikon, dan ilustrasi UI
-├── uploads/                 # Berkas gambar aset dinas
-├── binamarga.sql            # Skema DDL bersih MySQL
-├── binamarga_postgresql.sql # Skema DDL bersih PostgreSQL
-├── reset_database.sql       # Skrip pengosongan/reset tabel (MySQL & PostgreSQL)
-└── README.md
+### Tests
+
+```bash
+cd frontend
+npm test
 ```
 
----
+The suite contains 116 frontend tests in 19 files, written with Vitest and React Testing Library.
 
-## 📄 Lisensi & Hak Cipta
+## Repository structure
 
-Dikembangkan untuk **Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur**.  
+| Path | Contents |
+| --- | --- |
+| `api/` | PHP endpoints for authentication, bookings, complaints, users, and the dashboard |
+| `auth_guard.php`, `session_db.php`, `koneksi.php` | Session and CSRF handling, database sessions, and the database connection |
+| `frontend/src/` | React components, API client, and tests |
+| `assets/`, `index.html` | Production build of the frontend |
+| `migrasi/` | SQL migration that adds integrity constraints to an existing database |
+| `tests/integritas/` | Shell script for testing API data integrity |
+| `sipina.sql`, `binamarga_postgresql.sql` | Database schemas and initial data |
 
-&copy; 2026 **LPPM UNESA**. Hak cipta dilindungi undang-undang.
+Table names, status values, and code comments are in Indonesian. Common terms: *peminjaman* (booking), *pengaduan* (complaint), *kendaraan* (vehicle), *ruangan* (room), *pegawai* (employee).
 
-| Keterangan | Data |
-|---|---|
-| Judul Ciptaan | Sistem Informasi Peminjaman Kendaraan dan Ruangan (SIPINA) |
-| Jenis Ciptaan | Program Komputer |
-| Pencipta | 1. Andyna Aulia Azzahra<br>2. Desy Sukma Melati<br>3. Rakadia Pangestu<br>4. Muhammad Ryan Ardi Ansyah<br>5. Nanda Gustisyah Putra Pratama<br>6. Erik Rahman, S.Kom., M.M.S.I. |
-| Pemegang Hak Cipta | LPPM UNESA |
-| Nomor Pencatatan DJKI | 001557643 |
-| Nomor dan Tanggal Permohonan | EC002026205411, 21 Oktober 2026 |
+## Limitations
 
-Dilarang menyalin, mengubah, atau mendistribusikan program ini tanpa izin tertulis dari pemegang hak cipta. Ketentuan lengkap ada di [LICENSE](LICENSE).
+- Conflict checks use whole days. The application records a start time but does not support several bookings of one asset on the same day.
+- Automated tests cover the frontend only. The API integrity script in `tests/integritas/` has not been run yet.
+- The application does not send email or push notifications. Employees check booking status in their profile.
+
+## Team
+
+Andyna Aulia Azzahra, Desy Sukma Melati, Rakadia Pangestu, Muhammad Ryan Ardi Ansyah, Nanda Gustisyah Putra Pratama, and Erik Rahman, S.Kom., M.M.S.I.
+
+Repository maintained by [Nanda Gustisyah Putra Pratama](https://github.com/NANDAGPP).
+
+## Copyright
+
+© 2026 LPPM UNESA. All rights reserved.
+
+The work is recorded with Indonesia's Directorate General of Intellectual Property (DJKI) as a computer program.
+
+| Item | Detail |
+| --- | --- |
+| Title | *Sistem Informasi Peminjaman Kendaraan dan Ruangan (SIPINA)* |
+| Copyright holder | LPPM UNESA (research and community service institute, Universitas Negeri Surabaya) |
+| Record number | 001557643 |
+| Application | EC002026205411, 21 October 2026 |
+
+The source code is public for viewing and is not open source. Copying, modifying, or distributing it requires written permission from the copyright holder. See [LICENSE](LICENSE) (in Indonesian).
