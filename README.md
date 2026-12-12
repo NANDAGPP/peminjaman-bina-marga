@@ -140,7 +140,7 @@ Dikembangkan untuk **Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur**.
 |---|---|
 | Judul Ciptaan | Sistem Informasi Peminjaman Kendaraan dan Ruangan (SIPINA) |
 | Jenis Ciptaan | Program Komputer |
-| Pencipta | Andyna Aulia Azzahra, Desy Sukma Melati, dkk. |
+| Pencipta | 1. Andyna Aulia Azzahra<br>2. Desy Sukma Melati<br>3. Rakadia Pangestu<br>4. Muhammad Ryan Ardi Ansyah<br>5. Nanda Gustisyah Putra Pratama<br>6. Erik Rahman, S.Kom., M.M.S.I. |
 | Pemegang Hak Cipta | LPPM UNESA |
 | Nomor Pencatatan DJKI | 001557643 |
 | Nomor dan Tanggal Permohonan | EC002026205411, 21 Oktober 2026 |
