@@ -133,4 +133,16 @@ Peminjaman-Bina-Marga-main/
 ## 📄 Lisensi & Hak Cipta
 
 Dikembangkan untuk **Dinas Pekerjaan Umum Bina Marga Provinsi Jawa Timur**.  
-Hak cipta dilindungi undang-undang &copy; 2026.
+
+&copy; 2026 **LPPM UNESA**. Hak cipta dilindungi undang-undang.
+
+| Keterangan | Data |
+|---|---|
+| Judul Ciptaan | Sistem Informasi Peminjaman Kendaraan dan Ruangan (SIPINA) |
+| Jenis Ciptaan | Program Komputer |
+| Pencipta | Andyna Aulia Azzahra, Desy Sukma Melati, dkk. |
+| Pemegang Hak Cipta | LPPM UNESA |
+| Nomor Pencatatan DJKI | 001557643 |
+| Nomor dan Tanggal Permohonan | EC002026205411, 21 Oktober 2026 |
+
+Dilarang menyalin, mengubah, atau mendistribusikan program ini tanpa izin tertulis dari pemegang hak cipta. Ketentuan lengkap ada di [LICENSE](LICENSE).

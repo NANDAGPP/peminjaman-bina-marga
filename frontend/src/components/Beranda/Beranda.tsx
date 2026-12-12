@@ -444,11 +444,12 @@ export const Beranda: React.FC<BerandaProps> = ({
 
         <div className="w-full max-w-[650px] mx-auto border-t border-gray-600/70 mt-10 mb-4" />
         <div className="w-full max-w-[1050px] mx-auto text-center text-[11px] text-gray-300 font-light">
-          Copyright &copy; {new Date().getFullYear()} |{" "}
+          Copyright &copy; 2026 LPPM UNESA |{" "}
           <span className="underline underline-offset-2">
             SIPINA - Sistem Pinjaman Aset
           </span>
           . All rights reserved
+          <div className="mt-1">Tercatat di DJKI, No. Pencatatan 001557643</div>
         </div>
 
       </footer>
