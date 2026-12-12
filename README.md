@@ -83,7 +83,7 @@ The Vite development server forwards API requests to `http://localhost/ProjectBi
 
 The SQL files create a super admin account for local use (`admin` / `admin123`).
 
-Before deploying, change that password and configure the web server to deny access to `.env` and `.sql` files.
+Before deploying, change that password. On Apache, the included `.htaccess` denies web access to `.env`, `.sql`, and other server-side files, provided that `AllowOverride` permits it. Other web servers need equivalent rules.
 
 ### Tests
 

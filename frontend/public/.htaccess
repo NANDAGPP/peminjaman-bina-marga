@@ -1,6 +1,19 @@
+# Tolak akses web ke file konfigurasi, basis data, arsip, dan dokumentasi.
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)(^\.|\.(env|sql|zip|tar|gz|bak|old|log|sh|md|lock|bundle)$|^composer\.json$|^LICENSE$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Lapisan kedua: file sensitif dan folder yang hanya dipakai di sisi server.
+  RewriteRule (?i)(^|/)\.(env|git|ht)  - [F,L]
+  RewriteRule (?i)\.(env|sql|zip|tar|gz|bak|old|log|sh|lock|bundle)$ - [F,L]
+  RewriteRule (?i)^(vendor|migrasi|tests)(/|$) - [F,L]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
