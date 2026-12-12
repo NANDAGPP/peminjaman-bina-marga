@@ -118,7 +118,13 @@ Table names, status values, and code comments are in Indonesian. Common terms: *
 
 Andyna Aulia Azzahra, Desy Sukma Melati, Rakadia Pangestu, Muhammad Ryan Ardi Ansyah, Nanda Gustisyah Putra Pratama, and Erik Rahman, S.Kom., M.M.S.I.
 
-Repository maintained by [Nanda Gustisyah Putra Pratama](https://github.com/NANDAGPP).
+### My role
+
+I am [Nanda Gustisyah Putra Pratama](https://github.com/NANDAGPP), the full-stack developer on this project and the maintainer of this repository. I worked on:
+
+- **Frontend:** the React interface for employees and admins
+- **Backend:** the PHP API for authentication, bookings, complaints, and user management
+- **Database:** schema design and management for MySQL/MariaDB and PostgreSQL
 
 ## Copyright
 
